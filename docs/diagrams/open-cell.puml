@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName SansSerif
+start
+:Nhận tọa độ mở ô;
+if (Ván kết thúc hoặc ô đã mở / có cờ?) then (Có)
+  stop
+endif
+if (Trạng thái READY?) then (Có)
+  :Tạo ứng viên trừ ô đầu;
+  :Trộn và chọn đúng M ô đặt mìn;
+  :Đếm 8 hàng xóm của từng ô;
+  :Ghi startNanos, chuyển RUNNING;
+endif
+if (Ô chứa mìn?) then (Có)
+  :Mở mìn, chuyển LOST;
+else (Không)
+  :Mở ô an toàn, tăng revealedSafe;
+  if (Số lân cận bằng 0?) then (Có)
+    :Thêm ô vào hàng đợi;
+  endif
+  while (Hàng đợi còn ô?) is (Có)
+    :Lấy một ô 0;
+    :Xét các hàng xóm trong lưới;
+    :Mở ô an toàn chưa mở, không cờ;
+    :Tăng revealedSafe và thêm các ô 0 mới;
+  endwhile (Không)
+  if (Đã mở hết N-M ô an toàn?) then (Có)
+    :Chuyển WON;
+  endif
+endif
+if (WON hoặc LOST?) then (Có)
+  :Chụp thời gian kết thúc, khóa bàn;
+  if (Có tài khoản?) then (Có)
+    :SwingWorker lưu kết quả;
+    :Hiện đã lưu hoặc nút thử lại;
+  else (Khách)
+    :Nhắc không lưu lịch sử;
+  endif
+endif
+:Cập nhật giao diện;
+stop
+@enduml

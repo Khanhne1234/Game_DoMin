@@ -1,0 +1,135 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+package "model — luật chơi và dữ liệu" {
+  enum Difficulty {
+    EASY
+    MEDIUM
+    HARD
+  }
+  enum "GameEngine.State" as State {
+    READY
+    RUNNING
+    WON
+    LOST
+  }
+  class Cell {
+    ~ mine : boolean
+    ~ revealed : boolean
+    ~ flagged : boolean
+    ~ adjacentMines : int
+    + isMine() : boolean
+    + isRevealed() : boolean
+    + isFlagged() : boolean
+    + adjacentMines() : int
+  }
+  class Board {
+    - cells : Cell[][]
+    - rows, columns, mineCount : int
+    - flags, revealedSafe : int
+    ~ placeMines(r, c, random)
+    ~ open(r, c) : boolean
+    ~ toggleFlag(r, c)
+    ~ allSafeRevealed() : boolean
+    + cell(r, c) : Cell
+  }
+  class GameEngine {
+    - board : Board
+    - state : State
+    - startNanos, elapsedNanos : long
+    + open(r, c)
+    + toggleFlag(r, c)
+    + elapsedMillis() : long
+    + isFinished() : boolean
+    + state() : State
+  }
+  class User <<record>> {
+    + id : long
+    + username : String
+  }
+  class GameResult <<record>> {
+    + username : String
+    + difficulty : Difficulty
+    + won : boolean
+    + durationMillis : long
+    + playedAt : LocalDateTime
+  }
+}
+package "data — truy cập CSDL" {
+  class DatabaseConnection {
+    + open() : Connection
+    + check() : String
+  }
+  class UserDAO {
+    + register(name, password) : User
+    + login(name, password) : Optional<User>
+  }
+  class GameResultDAO {
+    + save(gameId, userId, difficulty, won, durationMillis, playedAt)
+    + history(userId) : List<GameResult>
+    + leaderboard(difficulty) : List<GameResult>
+  }
+}
+package "security / service" {
+  class PasswordHasher {
+    + {static} hash(password) : String
+    + {static} verify(password, encoded) : boolean
+  }
+  class Validation {
+    + {static} username(value) : String
+    + {static} password(value)
+  }
+}
+package "ui — giao diện Swing" {
+  class AuthFrame
+  class MainFrame
+  class GameFrame
+  class ResultsDialog
+  class UiTasks {
+    + {static} run(work, success, failure, finished)
+  }
+  class UiTheme {
+    + {static} install()
+    ~ {static} header(section, account, action)
+    ~ {static} card(layout, padding)
+    ~ {static} primary(text)
+  }
+  class BrandPanel
+  class CellButton {
+    ~ display(cell, finished)
+    # paintComponent(graphics)
+  }
+}
+Board "1" *-- "n" Cell
+GameEngine "1" *-- "1" Board
+GameEngine --> State
+GameEngine ..> Difficulty
+GameResult --> Difficulty
+AuthFrame ..> UserDAO
+AuthFrame ..> MainFrame
+MainFrame ..> GameFrame
+MainFrame ..> ResultsDialog
+GameFrame --> GameEngine
+GameFrame ..> GameResultDAO
+ResultsDialog ..> GameResultDAO
+UserDAO --> DatabaseConnection
+GameResultDAO --> DatabaseConnection
+UserDAO ..> PasswordHasher
+UserDAO ..> Validation
+UserDAO ..> User
+GameResultDAO ..> GameResult
+AuthFrame ..> UiTasks
+GameFrame ..> UiTasks
+ResultsDialog ..> UiTasks
+AuthFrame ..> UiTheme
+MainFrame ..> UiTheme
+GameFrame ..> UiTheme
+ResultsDialog ..> UiTheme
+UiTheme ..> BrandPanel
+GameFrame *-- CellButton
+CellButton ..> Cell
+note bottom of Cell
+  Trường thay đổi được trong package model;
+  giao diện chỉ đọc qua getter.
+end note
+@enduml

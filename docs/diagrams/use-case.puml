@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+skinparam defaultFontName SansSerif
+actor "Người chơi" as Player
+actor "Người chơi có tài khoản" as Member
+Member --|> Player
+rectangle "Ứng dụng Game Dò mìn" {
+  usecase "Đăng ký" as Register
+  usecase "Đăng nhập / Đăng xuất" as Login
+  usecase "Chơi khách\n(không lưu kết quả)" as Guest
+  usecase "Chọn cấp độ và chơi" as Play
+  usecase "Mở ô / Đặt, gỡ cờ" as Move
+  usecase "Xem bảng xếp hạng" as Ranking
+  usecase "Lưu ván hoàn tất" as Save
+  usecase "Thử lưu lại khi lỗi" as Retry
+  usecase "Xem lịch sử cá nhân" as History
+}
+Player --> Register
+Player --> Login
+Player --> Guest
+Player --> Play
+Player --> Ranking
+Play .> Move : <<include>>
+Member --> History
+Member --> Save
+Save ..> Play : <<extend>>\n[tài khoản, ván kết thúc]
+Retry ..> Save : <<extend>>\n[lưu thất bại]
+Member --> Retry
+note bottom of Ranking
+  Cần kết nối CSDL.
+  Chỉ xếp các ván thắng đã lưu.
+end note
+@enduml

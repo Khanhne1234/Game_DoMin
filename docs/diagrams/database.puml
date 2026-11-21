@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName SansSerif
+hide circle
+entity "users" as U {
+  * id : BIGINT <<PK, AUTO_INCREMENT>>
+  --
+  * username : VARCHAR(30) <<UNIQUE>>
+  * password_hash : VARCHAR(255)
+  * created_at : DATETIME(3)
+}
+entity "game_results" as G {
+  * id : BIGINT <<PK, AUTO_INCREMENT>>
+  --
+  * game_id : CHAR(36) <<UNIQUE>>
+  * user_id : BIGINT <<FK>>
+  * difficulty : ENUM(EASY, MEDIUM, HARD)
+  * won : BOOLEAN <<0 hoặc 1>>
+  * duration_ms : BIGINT <<CHECK >= 0>>
+  * played_at : DATETIME(3)
+}
+U ||--o{ G : "có kết quả"
+note right of G
+  FK: ON DELETE/UPDATE RESTRICT
+  idx_history(user_id, played_at, id)
+  idx_ranking(difficulty, won, user_id,
+              duration_ms, played_at)
+  game_id bảo vệ khi gửi lại kết quả.
+end note
+note left of U
+  username dùng ascii_general_ci:
+  không phân biệt hoa/thường.
+  password_hash gồm thuật toán,
+  số vòng, muối và khóa dẫn xuất.
+end note
+@enduml

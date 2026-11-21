@@ -1,0 +1,6 @@
+# XAMPP hiện nay thường dùng MariaDB. Sao chép thành database.properties.
+db.url=jdbc:mariadb://localhost:3306/do_min
+db.user=domin_app
+db.password=THAY_BANG_MAT_KHAU_TAI_MAY
+# Nếu máy thật sự chạy MySQL, dùng driver MySQL trong lib/:
+# db.url=jdbc:mysql://localhost:3306/do_min?serverTimezone=Asia/Bangkok&characterEncoding=UTF-8

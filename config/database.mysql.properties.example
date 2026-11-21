@@ -1,0 +1,6 @@
+# Dùng cho máy chủ MySQL thực tế (không phải MariaDB của XAMPP).
+# Sao chép thành config/database.properties, rồi điền tài khoản CSDL của bạn.
+# File cấu hình thật không đưa vào Git hoặc báo cáo.
+db.url=jdbc:mysql://localhost:3306/do_min?serverTimezone=Asia/Bangkok&characterEncoding=UTF-8
+db.user=domin_app
+db.password=THAY_BANG_MAT_KHAU_TAI_MAY

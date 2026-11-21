@@ -1,0 +1,33 @@
+@startuml
+skinparam defaultFontName SansSerif
+actor "Người chơi" as P
+participant "GameFrame\nEDT" as UI
+participant GameEngine as Engine
+participant "SwingWorker\nluồng nền" as Worker
+participant GameResultDAO as DAO
+database "MariaDB / MySQL" as DB
+P -> UI : Mở ô cuối ván
+UI -> Engine : open(row, column)
+Engine --> UI : WON/LOST, thời gian cố định
+UI -> UI : Chụp UUID, kết quả, thời điểm
+UI -> Worker : execute()
+note over UI
+  Giao diện vẫn repaint;
+  khóa chơi lại / về menu lúc đang lưu.
+end note
+Worker -> DAO : save(UUID, userId, ...)
+DAO -> DB : INSERT bằng PreparedStatement
+alt Ghi thành công hoặc trùng UUID đã ghi
+  DB --> DAO : Thành công / duplicate key
+  DAO --> Worker : Hoàn tất
+  Worker --> UI : done() trên EDT
+  UI -> P : Đã lưu kết quả
+else Không kết nối / timeout / lỗi SQL khác
+  DB --> DAO : SQLException
+  DAO --> Worker : Lỗi
+  Worker --> UI : done() trên EDT
+  UI -> P : CHƯA LƯU + Thử lưu lại
+  P -> UI : Thử lưu lại sau khi bật XAMPP
+  UI -> Worker : Lưu lại cùng UUID và thời điểm
+end
+@enduml

@@ -1,0 +1,7 @@
+target/
+bin/
+bin-test/
+.tools/
+.runtime/
+config/database.properties
+*.log

@@ -1,0 +1,6 @@
+-- THAY mật khẩu mẫu trước khi chạy bằng tài khoản quản trị trong phpMyAdmin.
+-- Không dùng tài khoản root cho ứng dụng.
+CREATE USER IF NOT EXISTS 'domin_app'@'localhost' IDENTIFIED BY 'THAY_BANG_MAT_KHAU_TAI_MAY';
+GRANT SELECT, INSERT ON do_min.* TO 'domin_app'@'localhost';
+-- Nếu tài khoản đã tồn tại: ALTER USER 'domin_app'@'localhost' IDENTIFIED BY 'MAT_KHAU_MOI';
+-- Nếu cấu hình kết nối qua máy khác, quản trị viên cần tạo tài khoản với host phù hợp.
