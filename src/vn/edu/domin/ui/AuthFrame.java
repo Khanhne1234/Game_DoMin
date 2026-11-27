@@ -38,7 +38,7 @@ public final class AuthFrame extends JFrame {
                 e -> getRootPane().setDefaultButton(submissions.get(tabs.getSelectedIndex())));
         card.add(tabs);
         JPanel footer = UiTheme.transparent(new BorderLayout(0, 8));
-        JButton guest = action(UiTheme.secondary("Chơi khách — không lưu lịch sử"));
+        JButton guest = action(UiTheme.secondary("Khách"));
         guest.addActionListener(e -> enter(null));
         JButton check = action(UiTheme.quiet("Kiểm tra kết nối CSDL"));
         check.setFont(UiTheme.font(12, Font.PLAIN));
