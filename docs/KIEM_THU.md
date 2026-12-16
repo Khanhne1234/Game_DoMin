@@ -1,5 +1,28 @@
 # Kế hoạch kiểm thử và biên bản kiểm chứng
 
+## Bản bổ sung quản trị ngày 16/12/2026
+
+Đã chạy trên Windows và MariaDB 10.4.32 riêng, với JDK 25.0.5 và đích biên dịch Java 17. `test.bat` đạt 32 ca và bỏ qua 2 ca tích hợp khi thiếu cấu hình CSDL thử nghiệm. Khi cung cấp cấu hình thử nghiệm, đạt **34/34 ca**. Hai ca Swing trước đây tìm sai nhãn nút khách nay tìm theo tên thành phần `auth.guest`.
+
+| Ca kiểm tra | Kết quả |
+|---|---|
+| Cài mới, chạy nâng cấp lần nữa, nâng cấp từ bảng có cột `locked` | Đạt. Giữ trạng thái khóa và dữ liệu có trước. |
+| Đăng nhập qua form chung bằng admin thử nghiệm, mở đúng ba tab rồi đăng xuất | Đạt |
+| Khóa và mở khóa tài khoản thường, từ chối khóa tài khoản admin | Đạt |
+| Ẩn ván thắng 9,2 giây rồi khôi phục | Đạt. Xếp hạng đổi 9,2 → 14,5 → 9,2 giây. Lịch sử giữ đủ các dòng. |
+| Kiểm tra quyền JDBC | Đạt. Kết nối game bị từ chối khi tự ghi vai trò hoặc cờ ẩn. Kết nối admin bị từ chối khi đọc mã băm mật khẩu hoặc thay vai trò. |
+| Khôi phục và nâng cấp bản sao XAMPP trên MariaDB riêng | Đạt. Kiểm tra số dòng trước và sau khi nâng cấp. |
+| Kiểm tra XAMPP sau nâng cấp | Đạt phần kết nối và đọc dữ liệu qua hai JDBC. Vẫn có 1 tài khoản và 2 ván. |
+
+Để chạy các ca tích hợp, tạo database riêng tên `do_min_admin_test` từ schema. Đổi tên database trong hai script cấp quyền cho bản thử. Chuẩn bị ba file properties cho tài khoản có quyền tạo dữ liệu kiểm thử, tài khoản game và tài khoản JDBC admin. Tệp kiểm thử tự tạo và dọn dữ liệu bằng tài khoản có quyền trên CSDL riêng.
+
+```powershell
+.\test.bat
+java '--enable-native-access=ALL-UNNAMED' '-Ddomin.adminTest.operator=C:/test/operator.properties' '-Ddomin.adminTest.player=C:/test/player.properties' '-Ddomin.adminTest.admin=C:/test/admin.properties' -cp 'bin;bin-test;lib\*;lib\test\*' vn.edu.domin.TestRunner
+```
+
+Bản này đã kiểm tra với MariaDB. Một lần chạy lại gặp lỗi hết thời gian chờ ở instance thử nghiệm. Lần kiểm tra cuối trên instance mới đạt 34/34. MySQL chưa được chạy nghiệm thu trong lần cập nhật này. Các mục có ngày 20 và 21/11 phía dưới là biên bản các phiên bản trước.
+
 ## Cấu trúc Java Project hiện tại (21/11/2026)
 
 Dự án đã chuyển sang Java Project thông thường: mã nguồn ở `src/`, JUnit ở `test/`, thư viện ở `lib/`, cấu hình Eclipse trong `.project` và `.classpath`. Không cần Maven. Chạy `build.bat` để biên dịch và `test.bat` để kiểm thử; đã xác nhận **32/32 ca JUnit đạt**, không bỏ qua. Thư mục `bin/` và `bin-test/` là đầu ra sinh lại được. Các kết quả Maven/JAR trong phần dưới là lịch sử kiểm chứng trước khi chuyển cấu trúc, không còn là cách build hiện tại.

@@ -69,8 +69,9 @@ public final class GameResultDAO {
                 "SELECT u.username,g.difficulty,g.won,g.duration_ms,MIN(g.played_at) AS played_at"
                     + " FROM game_results g JOIN users u ON u.id=g.user_id JOIN (SELECT"
                     + " user_id,MIN(duration_ms) AS best_time FROM game_results WHERE difficulty=?"
-                    + " AND won=TRUE GROUP BY user_id) b ON b.user_id=g.user_id AND"
-                    + " b.best_time=g.duration_ms WHERE g.difficulty=? AND g.won=TRUE GROUP BY"
+                    + " AND won=TRUE AND rank_hidden=FALSE GROUP BY user_id) b ON b.user_id=g.user_id AND"
+                    + " b.best_time=g.duration_ms WHERE g.difficulty=? AND g.won=TRUE"
+                    + " AND g.rank_hidden=FALSE GROUP BY"
                     + " u.id,u.username,g.difficulty,g.won,g.duration_ms ORDER BY"
                     + " g.duration_ms,played_at,u.username LIMIT 100";
         try (var connection = database.open();

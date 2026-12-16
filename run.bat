@@ -7,5 +7,5 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-java -cp "bin;lib\*" vn.edu.domin.App
+java --enable-native-access=ALL-UNNAMED -cp "bin;lib\*" vn.edu.domin.App
 if errorlevel 1 pause

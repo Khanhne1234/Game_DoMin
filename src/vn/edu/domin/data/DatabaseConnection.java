@@ -14,6 +14,7 @@ import java.util.Properties;
 public final class DatabaseConnection {
     // Đường dẫn đến file cấu hình JDBC; giữ ngoài mã nguồn để không ghi thông tin đăng nhập vào code.
     private final Path configPath;
+    private final String defaultConfig;
 
     public DatabaseConnection() {
         // Cho phép đổi vị trí cấu hình bằng -Ddomin.config; mặc định là config/database.properties.
@@ -21,8 +22,19 @@ public final class DatabaseConnection {
     }
 
     public DatabaseConnection(Path configPath) {
+        this(configPath, "config/database.properties");
+    }
+
+    private DatabaseConnection(Path configPath, String defaultConfig) {
         // Constructor này giúp kiểm thử truyền file tạm và giúp ứng dụng chủ động chọn cấu hình.
         this.configPath = configPath;
+        this.defaultConfig = defaultConfig;
+    }
+
+    public static DatabaseConnection forAdmin() {
+        return new DatabaseConnection(
+                Path.of(System.getProperty("domin.admin.config", "config/database-admin.properties")),
+                "config/database-admin.properties");
     }
 
     public Connection open() throws SQLException {
@@ -34,8 +46,8 @@ public final class DatabaseConnection {
         } catch (IOException ex) {
             // Đổi lỗi file thành SQLException để tầng giao diện xử lý thống nhất như lỗi kết nối.
             throw new SQLException(
-                    "Chưa đọc được cấu hình JDBC. Hãy tạo config/database.properties từ file mẫu"
-                            + " hoặc chọn chơi khách.",
+                    "Chưa đọc được cấu hình JDBC. Hãy tạo " + defaultConfig
+                            + " từ file mẫu hoặc kiểm tra đường dẫn đã chọn.",
                     "08001",
                     ex);
         }

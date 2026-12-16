@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dò mìn | Sổ tay ôn bảo vệ đồ án Java Swing</title>
+<style>
+:root{--navy:#142f45;--teal:#006a63;--mint:#e3f4ee;--clay:#a83b1a;--warm:#fff1e3;--faint:#f0f4f7;--ink:#20394a;--dim:#4f6877;--line:#cfdce0;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:66px}
+body{margin:0;background:#eaf0f1;color:var(--ink);font:16px/1.54 "Segoe UI",Arial,sans-serif}
+main{max-width:856px;margin:24px auto 60px;padding:0 14px}
+section{position:relative;background:white;box-shadow:0 2px 14px #152a3710;padding:42px 54px 30px;margin:0 auto 24px;border-radius:10px}
+section header,section footer{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:600}
+section header{border-bottom:2px solid var(--navy);padding-bottom:11px;color:var(--teal);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+section header b{color:var(--navy);display:flex;align-items:center;gap:9px}
+.logo{width:14px;height:14px;display:inline-block;background:conic-gradient(var(--teal) 0 25%,var(--navy) 0 50%,#dd6d34 0 75%,#91c5bc 0)}
+section footer{color:var(--dim);border-top:1px solid var(--line);font-size:12px;margin-top:26px;padding-top:10px}
+section footer span:last-child{font-family:var(--mono);white-space:nowrap}
+h1,h2,h3,h4,p,ul,ol,figure,pre{margin:0}
+h1,h2,h3,h4{color:var(--navy);line-height:1.22}
+h1{font-size:3.1em;letter-spacing:-1.7px}
+h2{font-size:2em;letter-spacing:-.65px;margin-top:20px}
+h3{font-size:1.24em;letter-spacing:-.15px;margin:21px 0 6px}
+h4{font-size:1.02em;margin-bottom:5px}
+p{margin:6px 0 10px}
+strong,b{color:var(--navy)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+ol,ul{padding-left:1.4em;margin:9px 0 12px}
+li{margin:5px 0;padding-left:4px}
+li::marker{color:var(--teal);font-weight:bold}
+code,pre,.mono{font-family:var(--mono);font-size:.94em;font-variant-ligatures:none}
+code{color:#095f62;overflow-wrap:anywhere;font-weight:600}
+pre{line-height:1.4;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 12px;background:#142f45;color:#f1f7fa;padding:14px 17px;border-radius:6px;tab-size:2}
+pre b{color:#89e3cf}
+pre em{font-style:normal;color:#ffce90}
+.lead{color:var(--dim);font-size:1.09em;margin:9px 0 17px}
+.note,.warn,.lab,.quote{padding:13px 17px;margin:14px 0 9px;border-left:4px solid var(--teal);background:var(--mint);border-radius:0 6px 6px 0}
+.warn{background:var(--warm);border-color:#d36a38}
+.warn strong,.red{color:var(--clay)}
+.lab{background:var(--faint);border:none;border-radius:7px}
+.quote{font:1.13em/1.5 Cambria,Georgia,serif;color:var(--navy)}
+.note p:last-child,.warn p:last-child,.lab p:last-child,.split p:last-child{margin-bottom:0}
+.tiny,figcaption,.hint{font-size:.88em;color:var(--dim)}
+.hint{margin:8px 0 10px}
+.tag{color:var(--teal);font-size:.8em;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin:12px 0}
+.split>*{min-width:0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94em;margin:10px 0 13px;font-variant-numeric:tabular-nums}
+th{background:#e5eef1;color:var(--navy);font-weight:700}
+td,th{padding:7px 10px;vertical-align:top;border-bottom:1px solid #d6e1e4}
+td:first-child{font-weight:600;color:var(--navy)}
+tbody tr:nth-child(even){background:#f8fafb}
+.compact td,.compact th{padding:5px 9px}
+.kv td:first-child,.kv th:first-child{width:27%}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flow{display:flex;align-items:center;gap:8px;padding:14px 0;flex-wrap:wrap}
+.flow b{color:var(--teal);font-size:.98em;background:var(--mint);padding:6px 10px;border-radius:5px}
+.flow i{font-style:normal;font-size:1.05em;color:var(--dim)}
+.cover{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:25px 0 13px}
+.cover small{display:block;font-weight:600;color:var(--teal);font-size:1.18em}
+.cover p{margin:10px 0 0;font-size:.98em}
+.board{display:grid;gap:4px;grid-template-columns:repeat(5,1fr);width:230px;max-width:100%;margin:auto;font:700 18px/1 var(--mono)}
+.board span{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;background:#e6edf1;color:#163751}
+.board .mine{background:#ffdeca;color:#a53811;font-size:1.25em}
+.board .closed{background:#afc0c9;color:#334e60}
+.board .zero{color:#417668;background:#d5ece6}
+.board .one{color:#1558a2}
+.board .two{color:#743d92}
+.board .queued{background:#006a63;color:white}
+.board .picked{outline:3px solid #d36a38;outline-offset:-3px}
+#mark{width:167px;font-size:16px}
+#mark span{border-radius:4px}
+.diag{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:23px;margin:8px 0}
+figcaption{margin:9px auto 0;text-align:center}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:.94em}
+.toc a{text-decoration:none;border-bottom:1px solid var(--line);padding:7px 0;display:flex;gap:12px;font-weight:600;color:var(--navy)}
+.toc a:hover{text-decoration:underline}
+.toc span{color:var(--teal);font:600 1em/1.45 var(--mono)}
+button,select{font:600 14px "Segoe UI",Arial,sans-serif;min-height:36px;background:white;color:var(--navy);border:1px solid #abbdc5;padding:6px 12px;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.46;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--teal)}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+label{font-size:.9em;cursor:pointer}
+input{accent-color:var(--teal)}
+nav{z-index:2;background:var(--navy);position:sticky;top:0;color:white;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px}
+nav select{max-width:48vw}
+nav a,nav b{color:white;text-decoration:none}
+nav button{background:#244960;border-color:#507082;color:white}
+nav a{font-weight:600;font-size:14px}
+nav b{font-size:13px;letter-spacing:1px;margin-right:20px}
+#progress{position:absolute;bottom:0;left:0;height:3px;background:#70d8bf}
+details{border-bottom:1px solid var(--line);padding:8px 0 10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+summary::marker{color:var(--teal)}
+details p{margin:3px 0 0;font-size:.95em}
+#simBfs,#simRank{background:#f1f6f7;padding:18px 20px;margin:16px 0;border-radius:7px}
+#simBfs .diag{margin:18px 0;min-height:215px}
+#qState{color:var(--teal);white-space:normal;font-size:1.1em}
+#rankOut{min-height:160px}
+#rankOut tr:first-child td{background:#d2ece3}
+#printBfs,.paper{display:none}
+@media screen and (max-width:720px){
+  body{font-size:15px}main{padding:0;margin-top:0}section{padding:24px 18px 18px;border-radius:0;margin-bottom:12px}
+  nav{padding:9px 8px;gap:8px}nav b,nav a{display:none}nav select{width:62vw;max-width:65vw}
+  .split,.diag,.cover,.toc{grid-template-columns:1fr;gap:12px}#mark{display:none}h1{font-size:2.55em}h2{font-size:1.72em}
+  td,th,.compact td,.compact th{padding:6px 5px;overflow-wrap:anywhere}table{font-size:.89em}
+  section header{letter-spacing:.55px;font-size:10.5px}section footer{font-size:11px}
+  .wide{overflow-x:auto}.wide table{min-width:510px}pre{font-size:.87em;padding:12px}
+  #simBfs,#simRank{padding:14px}.flow{gap:4px}.flow b{padding:5px}
+}
+@page{size:A4;margin:0}
+@media print{
+  html{scroll-padding:0}body{background:white;font-size:10.65pt;line-height:1.45;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  nav,.live,#simRank,#simBfs{display:none!important}
+  #printBfs,.paper{display:block}
+  main{margin:0;padding:0;max-width:none}
+  section{box-shadow:none;border-radius:0;width:210mm;height:296.7mm;break-after:page;padding:13mm 15mm 15mm;margin:0}
+  section:last-child{break-after:auto}
+  section footer{position:absolute;bottom:10mm;left:15mm;right:15mm;margin:0}
+  section header,section footer{font-size:8.5pt}
+  pre{font-size:9.55pt;line-height:1.36;padding:12px 15px}
+  h2{margin-top:18px}h3{margin-top:17px}
+  details{padding:5px 0}
+  #ddl,#lichsu,#dat-min,#ketqua,#ghi,#jdbc,#xephang{font-size:10.25pt;line-height:1.38}
+  #ddl pre,#lichsu pre,#ketqua pre,#ghi pre{font-size:9.35pt;line-height:1.34}
+  #ddl h3{margin-top:10px}
+  #ddl pre{margin:6px 0 8px;padding:9px 13px}
+  #ddl table td{padding:4px 8px}
+  #ddl .warn{margin:9px 0 0;padding:9px 13px}
+  details summary{list-style:none}
+  .flow{padding:9px 0}
+  .tight{font-size:10.2pt}
+  .tight pre{font-size:9.25pt}
+  .source{text-decoration:none;color:inherit}
+  p,li{orphans:1;widows:1}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Điều hướng"><b>DÒ MÌN / ÔN BẢO VỆ</b><select id="jump" aria-label="Chọn mục"></select><a href="#bfs">Mở lan</a><a href="#vdsql">Xếp hạng</a><a href="#hoi">Tự ôn</a><button id="print">In / PDF</button><div id="progress"></div></nav>
+<main>
+<section id="tomtat" data-group="Tổng quan" data-title="Một phút nắm đề tài" data-ref="README.md · Difficulty.java dòng 3 · MainFrame.java dòng 59 · GameFrame.java dòng 173">
+<div class="cover"><div><small>Sổ tay ôn bảo vệ đồ án</small><h1>Dò mìn</h1><p>Java Swing &nbsp; / &nbsp; JDBC &nbsp; / &nbsp; MariaDB hoặc MySQL</p></div><div class="board" id="mark" aria-hidden="true"></div></div>
+<div class="quote">“Đồ án của nhóm em là trò chơi Dò mìn trên máy tính. Người chơi dùng các con số để suy luận vị trí mìn và mở hết ô an toàn. Phần chính của đồ án là tạo bàn ngẫu nhiên có lượt đầu an toàn, mở lan bằng BFS và lưu thành tích để so sánh giữa người chơi cùng cấp độ.”</div>
+<h3>Một ván diễn ra thế nào?</h3>
+<p>Mở ứng dụng, chọn đăng nhập, đăng ký hoặc chơi khách. Chọn cấp độ và bấm <b>Bắt đầu chơi</b>. Chuột trái mở ô, chuột phải đặt hoặc gỡ cờ. Số trên ô cho biết có bao nhiêu mìn sát nó, tính cả đường chéo. Chạm mìn thì thua. Mở hết ô an toàn thì thắng.</p>
+<table><thead><tr><th>Cấp độ</th><th>Bàn</th><th>Tổng ô</th><th>Mìn</th><th>Ô cần mở để thắng</th></tr></thead><tbody>
+<tr><td>Dễ</td><td>9 × 9</td><td>81</td><td>10</td><td><b>71</b></td></tr>
+<tr><td>Trung bình</td><td>12 × 12</td><td>144</td><td>20</td><td><b>124</b></td></tr>
+<tr><td>Khó</td><td>16 × 16</td><td>256</td><td>40</td><td><b>216</b></td></tr></tbody></table>
+<div class="split"><div><h4>Chơi khách</h4><p>Chơi đủ ba cấp độ kể cả khi mất kết nối. Không lưu ván, không có lịch sử cá nhân. Có thể xem xếp hạng nếu kết nối được cơ sở dữ liệu (CSDL).</p></div><div><h4>Chơi bằng tài khoản</h4><p>Tự lưu cả thắng lẫn thua khi kết thúc ván. Xem 200 ván gần nhất của mình. Mỗi người có tối đa một vị trí trong top 100 của từng cấp độ.</p></div></div>
+<h3>Chọn phần cần ôn</h3>
+<div class="toc">
+<a href="#kien-truc"><span>02</span>Vai trò các lớp Java</a><a href="#ddl"><span>08</span>SQL tạo CSDL và hai bảng</a>
+<a href="#click"><span>03</span>Từ một cú nhấp đến kết quả</a><a href="#jdbc"><span>10</span>Kết nối và quyền JDBC</a>
+<a href="#dat-min"><span>04</span>Đặt mìn và đếm số</a><a href="#vdsql"><span>14</span>Thử xếp hạng bằng dữ liệu mẫu</a>
+<a href="#bfs"><span>05</span>Mở lan từng bước bằng BFS</a><a href="#kiemtra"><span>15</span>Kiểm tra SQL và đánh giá dự án</a>
+<a href="#mat-khau"><span>07</span>Đăng nhập và băm mật khẩu</a><a href="#demo"><span>17</span>Lời nói mẫu và câu hỏi bảo vệ</a>
+<a href="#admin"><span>19</span>Ba tab quản trị</a><a href="#admin-sql"><span>20</span>SQL quản trị và nâng cấp</a>
+</div>
+<p class="hint">Ôn nhanh qua trang 1, 5, 13, 17 và 19. Các ví dụ dùng bàn cờ và tài khoản giả lập.</p>
+</section>
+<section id="kien-truc" data-group="Kiến trúc" data-title="Vai trò các lớp Java" data-ref="src/vn/edu/domin/ · docs/diagrams/classes.puml · docs/diagrams/use-case.puml">
+<h2>Đọc dự án theo trách nhiệm</h2>
+<p class="lead">Khi giải thích một chức năng, hãy chỉ ra nơi nhận thao tác, nơi quyết định và nơi lưu dữ liệu. Thư mục gốc của 22 tệp Java hiện tại là <code>src/vn/edu/domin/</code>.</p>
+<div class="flow"><b>GameFrame</b><i>→</i><b>GameEngine</b><i>→</i><b>Board</b><i>→</i><b>Cell[][]</b></div>
+<p>Đó là đường đi khi mở ô. Khi lưu kết quả, <code>GameFrame</code> chuyển sang <code>UiTasks → GameResultDAO → DatabaseConnection → MariaDB</code>. Mô hình bàn cờ có thể chạy và kiểm thử độc lập với giao diện và CSDL.</p>
+<table class="compact"><thead><tr><th>Thư mục</th><th>Tệp Java</th><th>Vai trò trong dự án</th></tr></thead><tbody>
+<tr><td>Gốc</td><td>App</td><td>Điểm vào <code>main()</code>, kiểm tra môi trường có màn hình, cài giao diện và mở cửa sổ tài khoản.</td></tr>
+<tr><td>ui</td><td>AuthFrame, MainFrame</td><td>Đăng ký, đăng nhập, khách, chọn độ khó, chuyển màn hình và đăng xuất.</td></tr>
+<tr><td>ui</td><td>GameFrame, CellButton</td><td>Tạo lưới nút, nhận sự kiện, vẽ ô và đồng hồ, xử lý chơi lại và lưu ván.</td></tr>
+<tr><td>ui</td><td>ResultsDialog, AdminFrame</td><td>Hiển thị lịch sử và xếp hạng. Cửa sổ admin có ba tab để thống kê, quản lý người chơi và kết quả.</td></tr>
+<tr><td>ui</td><td>UiTheme, BrandPanel, UiTasks</td><td>Định dạng Swing bằng FlatLaf, vẽ biểu tượng bằng Java2D và chạy tác vụ nền bằng SwingWorker.</td></tr>
+<tr><td>model</td><td>Cell, Board</td><td>Một ô chứa 4 thuộc tính. Bàn chứa ma trận các ô, đặt mìn, tính số, mở lan và đếm cờ.</td></tr>
+<tr><td>model</td><td>Difficulty, GameEngine</td><td>Định nghĩa 3 cấu hình và điều khiển trạng thái, thời gian, thắng thua.</td></tr>
+<tr><td>model</td><td>User, GameResult</td><td>User giữ ID, tên và vai trò. GameResult mang tên, cấp độ, kết quả, thời lượng và thời điểm.</td></tr>
+<tr><td>service</td><td>Validation</td><td>Kiểm tra tên đăng nhập và độ dài mật khẩu.</td></tr>
+<tr><td>security</td><td>PasswordHasher</td><td>Tạo và xác minh chuỗi băm mật khẩu.</td></tr>
+<tr><td>data</td><td>DatabaseConnection</td><td>Đọc cấu hình và mở kết nối JDBC tới CSDL.</td></tr>
+<tr><td>data</td><td>UserDAO, GameResultDAO, AdminDAO</td><td>Lần lượt xử lý xác thực, lưu và xếp hạng, thống kê và cập nhật trạng thái quản trị.</td></tr>
+</tbody></table>
+<div class="note"><strong>Nếu được hỏi về lập trình hướng đối tượng</strong><p><b>Đóng gói</b> thể hiện ở việc UI đọc trạng thái ô qua getter. <b>Hợp thành</b> thể hiện ở một Board chứa nhiều Cell. <b>Kế thừa và ghi đè</b> thể hiện ở CellButton kế thừa JButton rồi tự vẽ bằng <code>paintComponent()</code>. Kiến trúc phân lớp này có phần điều phối sự kiện ngay trong các cửa sổ Swing.</p></div>
+</section>
+<section id="click" data-group="Luồng xử lý" data-title="Một cú nhấp đi qua đâu?" data-ref="App.java 13 · MainFrame.java 102 · GameFrame.java 91, 173, 190 · GameEngine.java 33, 46, 55">
+<h2>Một cú nhấp đi qua đâu?</h2>
+<p class="lead">Giả sử bạn chọn Dễ và nhấp ô ở góc trái trên cùng. Tọa độ trong Java là <code>(0, 0)</code>. Trên giao diện, người chơi thấy hàng 1, cột 1.</p>
+<h3>Trước khi nhấp</h3>
+<ol>
+<li><code>App.main()</code> dùng <code>SwingUtilities.invokeLater</code> để tạo giao diện trên luồng xử lý sự kiện Swing, gọi tắt là EDT. <code>AuthFrame</code> nhận đăng nhập, đăng ký hoặc khách.</li>
+<li><code>AuthFrame.enter()</code> chuyển khách và người chơi sang <code>MainFrame</code>. Admin mở <code>AdminFrame</code> sau khi xác thực. Khi từ bàn chơi trở về menu, cấp độ và tài khoản được giữ lại.</li>
+<li><code>GameFrame.startNew()</code> tạo GameEngine, mã ván UUID và xóa trạng thái lưu của ván trước. Lúc này đã có 81 ô, số mìn dự kiến là 10 và chưa ô nào chứa mìn.</li>
+</ol>
+<h3>Khi nhấp trái</h3>
+<table class="kv"><thead><tr><th>Vị trí trong mã</th><th>Việc xảy ra</th></tr></thead><tbody>
+<tr><td>GameFrame · 91</td><td>Nút ở hàng <code>r</code>, cột <code>c</code> gọi <code>engine.open(r, c)</code>, sau đó gọi <code>changed()</code>.</td></tr>
+<tr><td>GameEngine · 33</td><td>Nếu ván đã xong, ô có cờ hoặc đã mở thì bỏ qua. Lần mở hợp lệ đầu tiên mới đặt mìn, ghi mốc giờ và chuyển sang RUNNING.</td></tr>
+<tr><td>Board · 61</td><td>Nếu mở trúng mìn thì trả về <code>true</code>. Nếu an toàn thì mở ô, có thể mở lan, rồi trả về <code>false</code>. Giá trị này trả lời câu hỏi “Có nổ mìn không?”.</td></tr>
+<tr><td>GameEngine · 42</td><td>Nổ mìn thì LOST. Nếu không nổ, kiểm tra <code>allSafeRevealed()</code>. Đủ 71 ô an toàn thì WON, nếu chưa đủ thì ván vẫn RUNNING.</td></tr>
+<tr><td>GameFrame · 190</td><td><code>render()</code> vẽ lại lưới, số cờ, tiến độ và thời gian. Khi vừa kết thúc, dừng cập nhật giờ và gọi lưu nếu có tài khoản.</td></tr>
+</tbody></table>
+<h3>Bốn trạng thái của ván</h3>
+<div class="flow"><b>READY</b><i>mở hợp lệ →</i><b>RUNNING</b><i>→</i><b>WON</b><i>hoặc</i><b>LOST</b></div>
+<p>READY cho phép cắm cờ. RUNNING cho phép mở và gỡ cờ. WON và LOST khóa thao tác lên bàn. Một lần nhấp có thể đi từ READY qua RUNNING đến WON nếu mở lan hết ô an toàn.</p>
+<p><b>Khi chơi lại</b> · <code>startNew()</code> tạo một engine mới. Nếu đang chơi hoặc có kết quả chưa lưu, <code>mayLeave()</code> hỏi xác nhận. Bỏ dở giữa ván không tạo bản ghi thua.</p>
+<div class="note"><b>Trong lúc chờ lưu</b> · <code>UiTasks.run()</code> giao việc truy cập CSDL cho <code>SwingWorker.doInBackground()</code>. Phương thức <code>done()</code> trở về EDT để cập nhật nhãn và nút. Vì thế cửa sổ vẫn vẽ lại được. Trong lúc lưu, ứng dụng tạm khóa Chơi lại và Về menu để không thay ván giữa chừng.</div>
+</section>
+<section id="dat-min" data-group="Thuật toán" data-title="Đặt mìn và đếm lân cận" data-ref="model/Board.java 15, 25, 39, 105 · model/Cell.java 5 · model/GameEngine.java 37">
+<h2>Vì sao ô đầu luôn an toàn?</h2>
+<p class="lead">Game chờ đến lần mở hợp lệ đầu tiên mới chọn vị trí mìn. Cách này cho phép biết chính xác ô nào cần loại khỏi danh sách.</p>
+<h3>1. Biểu diễn ma trận thành danh sách</h3>
+<p><code>Board</code> tạo <code>Cell[rows][columns]</code>. Mỗi ô lưu <code>mine</code> (có mìn), <code>revealed</code> (đã mở), <code>flagged</code> (có cờ) và <code>adjacentMines</code> (số mìn sát bên). Bàn phải có ít nhất một mìn và còn ít nhất một ô an toàn.</p>
+<div class="lab diag"><figure><div id="indices" class="board"></div><figcaption>Chỉ số ô, bắt đầu từ 0</figcaption></figure><div>
+<h4>Ví dụ 4 hàng, 5 cột, 2 mìn</h4>
+<p>Ô hàng 2, cột 3 theo chỉ số Java có mã <code>2 × 5 + 3 = 13</code>.</p>
+<p>Từ mã 13 tìm lại tọa độ bằng phép chia nguyên <code>13 / 5 = 2</code> và phép lấy dư <code>13 % 5 = 3</code>.</p>
+<p class="tiny">Công thức dùng số cột vì mỗi hàng chứa 5 vị trí.</p></div></div>
+<h3>2. Chọn vị trí không lặp trong <code>placeMines()</code></h3>
+<ol>
+<li>Mở ô 0. Tạo danh sách ứng viên gồm 19 mã từ 1 đến 19. Mỗi vị trí xuất hiện đúng một lần.</li>
+<li>Gọi <code>Collections.shuffle(candidates, random)</code> để xáo trộn. Giả sử hai phần tử đầu tiên là <b>3 và 13</b>. Đánh dấu đúng hai ô đó chứa mìn.</li>
+<li>Gọi <code>calculateNumbers()</code>, sau đó đặt <code>placed = true</code>. Những lần mở tiếp theo giữ nguyên bàn.</li>
+</ol>
+<h3>3. Đếm mìn theo tám hướng</h3>
+<div class="lab diag"><figure><div id="solution" class="board"></div><figcaption>Dấu * là mìn. Số 0 hiện thành ô trống khi chơi.</figcaption></figure><div>
+<p>Cho <code>dr</code> và <code>dc</code> chạy từ −1 đến 1, bỏ cặp (0, 0). <code>inside()</code> kiểm tra tọa độ trước khi đọc ma trận.</p>
+<p>Ô <b>7</b> có các hàng xóm 1, 2, 3, 6, 8, 11, 12, 13. Có hai mìn tại 3 và 13 nên hiện số <b>2</b>. Ô góc 0 chỉ có ba hàng xóm 1, 5, 6 nên hiện trống.</p></div></div>
+<div class="warn"><strong>Điểm dễ nhầm</strong> · Chỉ ô mở đầu được bảo đảm an toàn. Nếu một ô kế bên chứa mìn, lần mở đầu vẫn có thể hiện số. Cờ cắm trước lượt đầu cũng không quyết định vị trí mìn.</div>
+</section>
+<section id="bfs" data-group="Thuật toán" data-title="Mở lan từng bước bằng BFS" data-ref="model/Board.java 61, 85 · test/vn/edu/domin/model/GameEngineTest.java 71, 83, 95">
+<h2>BFS mở lan đến đâu?</h2>
+<p class="lead">BFS là duyệt theo chiều rộng. Ở đây mỗi ô trống là một vị trí cần xét tiếp. Hàng đợi FIFO xử lý ô được đưa vào sớm nhất trước.</p>
+<p>Tiếp tục bàn 4 × 5 ở trang trước. Mở ô 0 ở góc trái trên. <code>revealSafe()</code> đánh dấu ô ngay, tăng <code>revealedSafe</code> rồi chỉ đưa vào hàng đợi nếu số mìn xung quanh bằng 0.</p>
+<div id="simBfs">
+<div class="row"><button id="prev">Lùi</button><button class="primary" id="next">Bước tiếp</button><button id="last">Đến cuối</button><button id="reset">Làm lại</button><label><input type="checkbox" id="flag"> Đặt cờ ở ô 6</label></div>
+<div class="diag"><figure><div id="stepBoard" class="board" aria-label="Bàn cờ đang mở lan"></div><figcaption>Ô xám ghi mã vị trí. Ô đã mở ghi số mìn lân cận.</figcaption></figure>
+<div aria-live="polite"><div class="tag" id="phase"></div><p id="what"></p><h4>Hàng đợi sau bước này</h4><p class="mono" id="qState"></p><b id="nOpen"></b></div></div>
+<p class="tiny">Màu xanh đậm đánh dấu các ô 0 chờ xử lý. Viền cam đánh dấu ô vừa lấy ra. Trong game, các bước này diễn ra hết trong một lần nhấp.</p>
+</div>
+<div id="printBfs">
+<div class="lab diag"><figure><div class="board" id="staticBfs"></div><figcaption>Ngay sau khi lấy ô 0 ra xét</figcaption></figure><div><h4>Hàng đợi từ [0] thành [1, 5, 6]</h4><p>Ba ô 1, 5, 6 đều trống nên được mở và xếp vào hàng đợi. Các ô màu xám ghi mã vị trí, các ô màu xanh ghi số mìn lân cận. Mở ô 1 tiếp theo sẽ chạm biên số tại 2 và 7.</p></div></div>
+</div>
+<h3>Hàng đợi thay đổi thế nào khi không cắm cờ?</h3>
+<table class="compact"><thead><tr><th>Lấy ra</th><th>Mã ô mới mở</th><th>Hàng đợi sau khi xét</th><th>Đã mở</th></tr></thead><tbody id="bfsLog"></tbody></table>
+<p><b>Vì sao dừng ở ô số?</b> Ô 0 chắc chắn không có mìn kề bên, nên có thể tiếp tục xét các hàng xóm. Ô số có ít nhất một mìn xung quanh. Mở ô số giúp người chơi suy luận, còn tự mở tiếp từ đó có thể chạm mìn.</p>
+<div class="note"><strong>Kết quả</strong> · Đã mở 12 trong 18 ô an toàn. Sáu ô an toàn ở bên kia biên số vẫn đóng, nên ván tiếp tục. Nếu cắm cờ ở ô 6, thuật toán bỏ qua ô đó và chỉ mở 11 ô. Người chơi có thể gỡ cờ rồi mở lại.</div>
+</section>
+<section id="chi-phi" data-group="Thuật toán" data-title="Mã giả, cờ và đồng hồ" data-ref="Board.java 61, 85, 92, 129 · GameEngine.java 46, 55 · GameFrame.java 148, 200, 246">
+<h2>Giải thích vòng lặp và chi phí</h2>
+<p class="lead">Đọc đoạn mã giả này như cách tóm tắt hai hàm <code>Board.open()</code> và <code>revealSafe()</code>. Phần kiểm tra trạng thái ván nằm ở <code>GameEngine.open()</code>.</p>
+<pre><b>mở(ô)</b>
+    nếu đã mở hoặc có cờ thì bỏ qua
+    nếu có mìn thì đánh dấu đã mở và báo trúng mìn
+    tạo hàng đợi Q rỗng
+    mở_an_toàn(ô)
+    <b>khi Q còn phần tử</b>
+        x = Q.removeFirst()
+        xét từng ô y quanh x nằm trong bàn
+            nếu y chưa mở, không cờ và không mìn
+                mở_an_toàn(y)
+    báo không trúng mìn
+
+<b>mở_an_toàn(y)</b>
+    đánh dấu y đã mở và tăng revealedSafe
+    nếu y có số 0 thì Q.addLast(mã của y)</pre>
+<p><b>Vì sao không lặp vô hạn?</b> Hai ô 0 có thể cùng nhìn thấy một hàng xóm. Lần đầu gặp, chương trình đặt <code>revealed = true</code> ngay khi mở. Lần sau, điều kiện <code>!next.revealed</code> không còn đúng. Cờ này thay cho một ma trận <code>visited</code> riêng.</p>
+<h3>Độ phức tạp với N = số hàng × số cột</h3>
+<table class="compact"><thead><tr><th>Thao tác</th><th>Thời gian</th><th>Giải thích</th></tr></thead><tbody>
+<tr><td>Tạo bàn và đặt mìn</td><td>O(N)</td><td>Tạo ma trận, liệt kê, trộn và lấy đủ vị trí. Danh sách ứng viên tốn O(N) bộ nhớ phụ.</td></tr>
+<tr><td>Tính số lân cận</td><td>O(N)</td><td>Mỗi ô kiểm tra tối đa 8 hướng. Hệ số 8 là hằng số.</td></tr>
+<tr><td>Mở lan BFS</td><td>O(N) xấu nhất</td><td>Mỗi ô mở tối đa một lần. Hàng đợi <code>ArrayDeque</code> tốn tối đa O(N), không gọi đệ quy.</td></tr>
+<tr><td>Cờ và xét thắng</td><td>O(1)</td><td>Thay đổi một ô hoặc so sánh hai số. Riêng <code>render()</code> của UI vẫn duyệt O(N) nút.</td></tr>
+</tbody></table>
+<div class="split"><div><h4>Cờ chỉ là đánh dấu</h4><p>Nhấp phải đảo <code>flagged</code> nếu ô còn đóng. Khi đủ số cờ thì chỉ được gỡ. Số hiển thị bằng tổng mìn trừ số cờ, kể cả khi cắm sai. Cắm đúng hết chưa đủ để thắng.</p></div><div><h4>Đồng hồ có hai việc</h4><p><code>System.nanoTime()</code> cung cấp mốc đo. Lấy hiệu chia 1.000.000 để ra mili giây. <code>Timer(100, ...)</code> chỉ làm mới nhãn mỗi 100 ms. Khi kết thúc, <code>finish()</code> giữ nguyên thời lượng.</p></div></div>
+<div class="note"><strong>Ví dụ</strong> · Chênh lệch 9.200.000.000 ns cho 9.200 ms. Giao diện định dạng thành <code>9.200 s</code>, tức 9,2 giây. Thời điểm kết thúc dùng <code>LocalDateTime.now()</code> để ghi vào lịch sử.</div>
+</section>
+<section id="mat-khau" data-group="Tài khoản" data-title="Đăng ký và xác minh mật khẩu" data-ref="AuthFrame.java 140 · Validation.java 6, 14 · PasswordHasher.java 18, 34, 55 · UserDAO.java 18, 38">
+<h2>Từ mật khẩu đến phiên chơi</h2>
+<p class="lead">Có hai loại tài khoản. Người chơi tự đăng ký tên như <b>An_07</b>. Ứng dụng dùng tài khoản MariaDB <b>domin_app</b> để thực thi các truy vấn cho người chơi.</p>
+<h3>1. Kiểm tra dữ liệu nhập</h3>
+<table class="kv"><thead><tr><th>Đầu vào</th><th>Quy tắc thực tế</th></tr></thead><tbody>
+<tr><td>Tên đăng nhập</td><td><code>trim()</code> loại khoảng trắng đầu cuối rồi kiểm tra <code>[A-Za-z0-9_]{3,30}</code>. <b>An_07</b> hợp lệ, <b>An</b> quá ngắn, <b>An 07</b> có khoảng trắng bên trong.</td></tr>
+<tr><td>Mật khẩu</td><td><code>Validation.password()</code> yêu cầu độ dài 8 đến 128 phần tử <code>char</code>. Mã hiện tại chỉ kiểm tra độ dài. Khi đăng ký, <code>AuthFrame</code> so sánh hai lần nhập bằng <code>Arrays.equals</code>.</td></tr>
+<tr><td>Hai lớp kiểm tra</td><td>Form báo lỗi sớm. UserDAO gọi lại Validation để đầu vào vẫn được kiểm tra nếu một nơi khác gọi DAO.</td></tr>
+</tbody></table>
+<h3>2. Đăng ký bằng <code>PasswordHasher.hash()</code></h3>
+<ol>
+<li><code>SecureRandom</code> sinh 16 byte ngẫu nhiên gọi là <b>salt</b>. Hai người dùng cùng mật khẩu thường nhận hai giá trị lưu khác nhau nhờ salt riêng.</li>
+<li><code>PBKDF2WithHmacSHA256</code> dùng mật khẩu, salt và 600.000 vòng để tạo khóa dẫn xuất 256 bit, tức 32 byte. Nhiều vòng làm tăng chi phí cho mỗi lần tính thử.</li>
+<li>Đổi salt và kết quả sang Base64 để lưu dưới dạng chữ. Dấu <code>$</code> ngăn cách bốn phần. Base64 chỉ đổi cách biểu diễn dữ liệu.</li>
+</ol>
+<pre>pbkdf2-sha256$600000$&lt;salt ở Base64&gt;$&lt;kết quả ở Base64&gt;</pre>
+<h3>3. Đăng nhập bằng <code>PasswordHasher.verify()</code></h3>
+<p>DAO tìm tài khoản theo tên. Java tách bốn phần trong chuỗi đã lưu, kiểm tra tên thuật toán, số vòng và kích thước. Sau đó Java dùng <b>đúng salt cũ</b> để tính lại từ mật khẩu vừa nhập và so sánh hai dãy byte bằng <code>MessageDigest.isEqual()</code>.</p>
+<p>Nếu đúng mật khẩu, DAO kiểm tra <code>is_locked</code> rồi trả về <code>User(id, username, role)</code>. Tài khoản bị khóa không qua được bước này. Sai tên hoặc mật khẩu được báo chung. Mã dùng <code>char[]</code> và xóa các bản sao tạm sau khi xử lý.</p>
+<div class="note"><strong>Trả lời khi thầy cô hỏi “Có giải mã mật khẩu để đăng nhập không?”</strong><p>“Không ạ. Chương trình lấy salt và số vòng đã lưu, tính lại kết quả từ mật khẩu vừa nhập, rồi so sánh với kết quả đã lưu. CSDL không cần giữ mật khẩu gốc của người chơi.”</p></div>
+</section>
+<section id="ddl" data-group="Cơ sở dữ liệu" data-title="Tạo CSDL và bảng users" data-ref="sql/schema.sql dòng 9, 11, 12, 14 · UserDAO.java dòng 18, 38">
+<h2>SQL khởi tạo và bảng người chơi</h2>
+<p class="lead">Tệp <code>sql/schema.sql</code> có 5 lệnh. Quản trị viên chạy tệp này để chuẩn bị CSDL. Khi mở game, Java dùng các bảng đã có sẵn. Dấu <code>--</code> trong tệp bắt đầu dòng chú thích.</p>
+<h3>Lệnh 1 đến 3 · Chọn bảng mã, tạo và chọn CSDL</h3>
+<pre><b>SET NAMES</b> utf8mb4;
+
+<b>CREATE DATABASE IF NOT EXISTS</b> do_min
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+<b>USE</b> do_min;</pre>
+<ol>
+<li><code>SET NAMES utf8mb4</code> đặt bảng mã trao đổi với máy chủ trong phiên SQL để hỗ trợ tiếng Việt.</li>
+<li><code>CREATE DATABASE</code> tạo <b>do_min</b> khi chưa có. <code>CHARACTER SET</code> chọn bộ ký tự mặc định. <code>COLLATE</code> chọn quy tắc so sánh, hậu tố <code>ci</code> không phân biệt hoa thường.</li>
+<li><code>USE do_min</code> chọn nơi chạy các câu sau. Từ đây <code>users</code> có nghĩa là <code>do_min.users</code> trong phiên này.</li>
+</ol>
+<h3>Lệnh 4 · Tạo bảng <code>users</code></h3>
+<pre><b>CREATE TABLE IF NOT EXISTS</b> users (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    username VARCHAR(30) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
+    password_hash VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    <em>&#96;role&#96; ENUM('PLAYER','ADMIN') NOT NULL DEFAULT 'PLAYER',</em>
+    <em>is_locked BOOLEAN NOT NULL DEFAULT FALSE,</em>
+    PRIMARY KEY (id),
+    CONSTRAINT uq_users_username UNIQUE (username)
+) ENGINE=InnoDB;</pre>
+<table class="kv compact"><tbody>
+<tr><td>id</td><td><code>BIGINT</code> là số nguyên lớn. <code>AUTO_INCREMENT</code> cho CSDL cấp mã. <code>PRIMARY KEY</code> dùng mã duy nhất để nhận diện từng tài khoản.</td></tr>
+<tr><td>username</td><td>Chuỗi ASCII tối đa 30 ký tự. <code>ascii_general_ci</code> kết hợp <code>UNIQUE</code> khiến <b>An_07</b> và <b>AN_07</b> bị xem là trùng.</td></tr>
+<tr><td>password_hash</td><td>Chuỗi tối đa 255 ký tự. <code>ascii_bin</code> phân biệt chữ hoa và thường. Java đọc chuỗi để xác minh mật khẩu.</td></tr>
+<tr><td>created_at</td><td><code>DATETIME(3)</code> lưu ngày giờ đến mili giây. Khi câu INSERT bỏ qua cột này, máy chủ điền giờ hiện tại.</td></tr>
+<tr><td>role, is_locked</td><td>Đăng ký nhận vai trò PLAYER và mở khóa. Admin có vai trò ADMIN. Cờ khóa được đọc khi đăng nhập.</td></tr>
+<tr><td>Quy tắc chung</td><td><code>NOT NULL</code> cấm giá trị NULL. <code>CONSTRAINT</code> đặt tên cho ràng buộc. InnoDB là bộ máy lưu trữ hỗ trợ khóa ngoại và giao dịch.</td></tr>
+</tbody></table>
+<div class="warn"><strong>Chạy lại tệp khởi tạo</strong> · Nếu bảng đã tồn tại, <code>IF NOT EXISTS</code> không bổ sung cột còn thiếu và cũng không cập nhật cấu trúc bảng cũ.</div>
+</section>
+<section id="ketqua" data-group="Cơ sở dữ liệu" data-title="Bảng game_results và các khóa" data-ref="sql/schema.sql · docs/diagrams/database.puml · GameResultDAO.java">
+<h2>Một người chơi có nhiều kết quả</h2>
+<p class="lead">Lệnh 5 tạo <code>game_results</code>. Một người có thể chưa có ván nào hoặc có nhiều ván. Mỗi kết quả đã lưu thuộc về đúng một người qua <code>user_id</code>.</p>
+<pre><b>CREATE TABLE IF NOT EXISTS</b> game_results (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    game_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    user_id BIGINT NOT NULL,
+    difficulty ENUM('EASY','MEDIUM','HARD') NOT NULL,
+    won BOOLEAN NOT NULL,
+    duration_ms BIGINT NOT NULL,
+    played_at DATETIME(3) NOT NULL,
+    <em>rank_hidden BOOLEAN NOT NULL DEFAULT FALSE,</em>
+    <em>rank_hidden_reason VARCHAR(255) DEFAULT NULL,</em>
+    PRIMARY KEY (id),
+    CONSTRAINT uq_game_results_game_id UNIQUE (game_id),
+    CONSTRAINT fk_game_results_user FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT ck_game_results_duration CHECK (duration_ms &gt;= 0),
+    CONSTRAINT ck_game_results_won CHECK (won IN (0,1)),
+    INDEX idx_history (user_id, played_at, id),
+    INDEX idx_ranking (difficulty, won, user_id, duration_ms, played_at)
+) ENGINE=InnoDB;</pre>
+<h3>Ba mã khác nhau để làm gì?</h3>
+<table class="compact"><thead><tr><th>Mã</th><th>Ai tạo?</th><th>Ví dụ và ý nghĩa</th></tr></thead><tbody>
+<tr><td>id</td><td>CSDL tự tăng</td><td>Dòng kết quả số 13. Hai dòng khác nhau có ID khác nhau.</td></tr>
+<tr><td>game_id</td><td>Java khi tạo ván</td><td>UUID dạng chuỗi 36 ký tự. <code>UNIQUE</code> chặn ghi lại cùng một ván, kể cả khi nhấn Thử lưu lại.</td></tr>
+<tr><td>user_id</td><td>Lấy từ User</td><td>Giá trị 7 tham chiếu <code>users.id = 7</code>. Nhiều ván cùng mang số 7 vì cùng chủ tài khoản.</td></tr>
+</tbody></table>
+<p><b>Khóa ngoại</b> buộc chủ ván phải tồn tại. Hai mệnh đề <code>RESTRICT</code> chặn xóa người chơi hay đổi ID được tham chiếu khi vẫn còn kết quả liên quan. Chỉ cần lưu mã người trong mỗi ván. Khi hiển thị, câu JOIN lấy tên từ bảng <code>users</code>.</p>
+<h3>Các cột và giới hạn còn lại</h3>
+<p><code>difficulty</code> dùng ENUM gồm ba mã cấp độ. <code>won</code> là thắng hoặc thua. Hai <code>CHECK</code> ràng buộc thời lượng không âm và kết quả hợp lệ. <code>played_at</code> lưu ngày giờ kết thúc, <code>duration_ms</code> lưu thời lượng chơi. <code>rank_hidden</code> ẩn thành tích. <code>rank_hidden_reason</code> lưu lý do.</p>
+<div class="note"><strong>Hai chỉ mục hỗ trợ hai kiểu tra cứu</strong><p><code>idx_history</code> bắt đầu bằng mã người chơi rồi tới thời điểm và ID. <code>idx_ranking</code> bắt đầu bằng cấp độ và kết quả, tiếp theo là người, thời lượng, thời điểm. CSDL có thể dùng các chỉ mục để giảm số dòng phải xét. Chỉ mục cũng chiếm chỗ và cần cập nhật khi thêm dòng.</p></div>
+</section>
+<section id="jdbc" data-group="Kết nối và phân quyền" data-title="Tài khoản CSDL và hai truy vấn đầu" data-ref="sql/create-app-user.sql.example · sql/create-admin-user.sql.example · DatabaseConnection.java">
+<h2>Java kết nối với MariaDB thế nào?</h2>
+<p class="lead">JDBC là giao diện lập trình để Java gửi SQL và đọc kết quả. Trên máy này ứng dụng dùng MariaDB của XAMPP qua cổng 3306. Apache phục vụ giao diện web như phpMyAdmin. Game Swing kết nối thẳng đến MariaDB qua JDBC.</p>
+<h3>Ví dụ cấp quyền cho JDBC của game</h3>
+<pre><b>CREATE USER IF NOT EXISTS</b> 'domin_app'@'localhost'
+    IDENTIFIED BY 'THAY_BANG_MAT_KHAU_TAI_MAY';
+<b>GRANT SELECT ON</b> do_min.* TO 'domin_app'@'localhost';
+<b>GRANT INSERT</b> (username, password_hash) <b>ON</b> do_min.users
+    <b>TO</b> 'domin_app'@'localhost';</pre>
+<p><code>CREATE USER</code> tạo tài khoản tại máy chủ CSDL. <code>@'localhost'</code> giới hạn nguồn kết nối theo host. <code>IDENTIFIED BY</code> đặt mật khẩu riêng. Nếu đã tồn tại thì lệnh trên giữ nguyên tài khoản. Tệp mẫu còn chú thích cách đổi mật khẩu cho tài khoản có sẵn.</p>
+<pre><b>ALTER USER</b> 'domin_app'@'localhost' IDENTIFIED BY 'MAT_KHAU_MOI';</pre>
+<p><code>GRANT</code> cho phép đọc và thêm vào các cột được liệt kê. Tương tự, câu cấp quyền cho bảng kết quả chỉ cho ghi sáu giá trị của ván. Vai trò và cờ quản trị nhận giá trị mặc định khi thêm dòng.</p>
+<h3>Đường đi trong <code>DatabaseConnection.open()</code></h3>
+<ol>
+<li>Đọc UTF-8 từ <code>config/database.properties</code> hoặc đường dẫn do <code>-Ddomin.config</code> chỉ định. Ba khóa là <code>db.url</code>, <code>db.user</code>, <code>db.password</code>. Git bỏ qua tệp thật.</li>
+<li>Ví dụ <code>jdbc:mariadb://127.0.0.1:3306/do_min</code> chỉ driver, địa chỉ máy, cổng và tên CSDL. Với MySQL, tiền tố là <code>jdbc:mysql:</code>. DriverManager mở kết nối theo URL.</li>
+<li>Mỗi thao tác DAO mở kết nối riêng. Thời gian chờ kết nối là 4 giây, chờ đọc socket và truy vấn là 8 giây mỗi loại. Các giới hạn áp dụng ở từng giai đoạn.</li>
+</ol>
+<h3>SQL 1 và 2 trong Java · Kiểm tra</h3>
+<pre><b>SELECT</b> VERSION();
+<b>SELECT</b> 1 FROM users LIMIT 1;</pre>
+<p><b>1 · Mỗi lần mở kết nối.</b> <code>VERSION()</code> trả chuỗi phiên bản máy chủ. <code>matchesServer()</code> dùng chuỗi đó cùng tên sản phẩm JDBC để nhận biết MariaDB và báo khi URL không khớp.</p>
+<p><b>2 · Nút Kiểm tra kết nối CSDL.</b> Hằng số <code>1</code> là giá trị được chọn. <code>LIMIT 1</code> lấy tối đa một dòng. Nếu bảng rỗng, truy vấn trả 0 dòng nhưng vẫn chạy thành công. Mục tiêu là xác nhận truy vấn tới <code>users</code> thực hiện được.</p>
+<div class="warn"><strong>Giới hạn</strong> · Nút kiểm tra chưa xác minh bảng <code>game_results</code> hoặc quyền INSERT. Một kết nối báo thành công vẫn có thể gặp lỗi khi lưu.</div>
+</section>
+<section id="ghi" data-group="SQL trong Java" data-title="Đăng ký, đăng nhập, lưu ván" data-ref="UserDAO.java 18, 38 · GameResultDAO.java 19 · GameFrame.java 173, 190, 258 · UiTasks.java 26">
+<h2>SQL 3 đến 5 · Tài khoản và lưu ván</h2>
+<p class="lead">Mỗi dấu <code>?</code> là một vị trí để Java truyền giá trị qua <code>PreparedStatement</code>. Thứ tự tham số bắt đầu từ 1. Nếu thử trong phpMyAdmin, cần thay dấu hỏi bằng giá trị cụ thể phù hợp.</p>
+<h3>3 · Đăng ký &nbsp; <code>UserDAO.register()</code></h3>
+<pre><b>INSERT INTO</b> users(username, password_hash) <b>VALUES</b> (?, ?);</pre>
+<p><code>INSERT INTO</code> thêm dòng vào hai cột nêu tên. Java gán tên đã kiểm tra vào tham số 1, chuỗi băm vào tham số 2. CSDL tự cấp <code>id</code> và <code>created_at</code>. <code>executeUpdate()</code> chạy lệnh ghi. <code>RETURN_GENERATED_KEYS</code> và <code>getGeneratedKeys()</code> lấy ID vừa tạo để vào menu ngay. Trùng tên phát sinh mã 1062, UI yêu cầu chọn tên khác.</p>
+<h3>4 · Đăng nhập &nbsp; <code>UserDAO.login()</code></h3>
+<pre><b>SELECT</b> id, username, password_hash, &#96;role&#96;, is_locked
+<b>FROM</b> users <b>WHERE</b> username = ?;</pre>
+<p><code>SELECT</code> lấy ID, tên, mã băm, vai trò và trạng thái khóa. <code>WHERE</code> lọc theo tên duy nhất. Nếu <code>ResultSet.next()</code> thấy dòng, Java gọi <code>verify()</code>, kiểm tra khóa rồi điều hướng theo vai trò.</p>
+<h3>5 · Lưu ván &nbsp; <code>GameResultDAO.save()</code></h3>
+<pre><b>INSERT INTO</b> game_results
+    (game_id, user_id, difficulty, won, duration_ms, played_at)
+<b>VALUES</b> (?, ?, ?, ?, ?, ?);</pre>
+<table class="compact"><thead><tr><th>?</th><th>Dữ liệu được gán</th><th>Ví dụ</th><th>Hàm JDBC</th></tr></thead><tbody>
+<tr><td>1</td><td>UUID của ván</td><td>Mã 36 ký tự do Java tạo</td><td>setString</td></tr>
+<tr><td>2</td><td>ID người chơi</td><td>7</td><td>setLong</td></tr>
+<tr><td>3</td><td>Mã cấp độ từ <code>name()</code></td><td>EASY</td><td>setString</td></tr>
+<tr><td>4</td><td>Ván thắng hay thua</td><td>true tương ứng 1</td><td>setBoolean</td></tr>
+<tr><td>5</td><td>Thời lượng đã chốt</td><td>9200 ms</td><td>setLong</td></tr>
+<tr><td>6</td><td>Thời điểm kết thúc</td><td>2026-12-15 09:09:00.000</td><td>setTimestamp</td></tr>
+</tbody></table>
+<div class="note"><strong>Nếu máy chủ đã lưu mà phản hồi bị mất?</strong><p><code>resultHandled</code> ngăn tự xử lý kết quả lần hai. Khi lưu lỗi, người chơi có thể gửi lại cùng UUID và thời điểm. Khóa duy nhất chặn dòng trùng. Hàm lưu coi lỗi trùng khóa 1062 là đã ghi. Khác với đăng ký, ở đây ứng dụng đang gửi lại cùng một ván.</p></div>
+</section>
+<section id="lichsu" data-group="SQL trong Java" data-title="Lịch sử cá nhân" data-ref="GameResultDAO.java 50, 87 · ResultsDialog.java 119, 197, 222 · Ví dụ mô phỏng, cùng một ngày">
+<h2>SQL 6 · Lịch sử của mình</h2>
+<p class="lead">Tài khoản đang đăng nhập đã chơi những ván nào gần đây? Dùng cùng bộ dữ liệu giả lập cho lịch sử ở trang này và xếp hạng ở hai trang sau.</p>
+<pre><b>SELECT</b> u.username, g.difficulty, g.won, g.duration_ms, g.played_at
+<b>FROM</b> game_results g
+<b>JOIN</b> users u <b>ON</b> u.id = g.user_id
+<b>WHERE</b> g.user_id = <em>?</em>
+<b>ORDER BY</b> g.played_at DESC, g.id DESC
+<b>LIMIT</b> 200;</pre>
+<ol>
+<li><code>g</code> và <code>u</code> là tên ngắn của hai bảng. <code>JOIN ... ON</code> ghép mỗi dòng kết quả với người sở hữu để lấy tên từ <code>users</code>. Ví dụ mã 7 ghép với An_07.</li>
+<li><code>WHERE g.user_id = ?</code> dùng <code>user.id()</code> của phiên chơi. Chọn 7 để lấy riêng An_07. Không lọc thắng thua hay cấp độ.</li>
+<li><code>ORDER BY ... DESC</code> xếp thời điểm mới trước. Nếu trùng thời điểm thì ID bản ghi lớn hơn đứng trước. <code>LIMIT 200</code> giữ tối đa 200 dòng sau khi sắp xếp.</li>
+<li><code>SELECT</code> trả năm cột để <code>read()</code> tạo danh sách GameResult. <code>ResultsDialog.display()</code> tự đánh số thứ tự, đổi mili giây thành giây và định dạng ngày giờ.</li>
+</ol>
+<h3>9 ván mẫu sau khi ghép tên người chơi</h3>
+<p class="hint">Bảng minh họa thêm ID dòng và ID người để bạn theo dõi. Hai cột này không nằm trong danh sách SELECT của câu lịch sử. Giờ trong ví dụ thuộc cùng một ngày, giây và mili giây đều bằng 0.</p>
+<div class="wide"><table class="compact"><thead><tr><th>ID dòng*</th><th>user_id</th><th>username</th><th>difficulty</th><th>won</th><th>Thời lượng (ms)</th><th>Kết thúc</th></tr></thead><tbody id="rawRows"></tbody></table></div>
+<p class="tiny">* Cột đầu là <code>game_results.id</code>, dùng để gọi tên dòng cho dễ. UUID <code>game_id</code> đã được lược khỏi ví dụ.</p>
+<div class="note"><strong>Kết quả khi đăng nhập An_07</strong><p>Các dòng theo thứ tự <b>15 → 14 → 13 → 11 → 17</b>. Ván thua 15 hiện đầu tiên vì kết thúc lúc 09:15. Ván Khó 17 vẫn xuất hiện. Dòng 12 của Binh_08 không thuộc lịch sử này.</p></div>
+</section>
+<section id="xephang" data-group="SQL trong Java" data-title="Giải thích truy vấn xếp hạng" data-ref="GameResultDAO.java dòng 67 đến 85 · ResultsDialog.java 197, 222 · Xem dữ liệu ở trang 12">
+<h2>SQL 7 · Mỗi người một kỷ lục</h2>
+<p class="lead">Đọc từ câu SELECT trong ngoặc. Trước hết tìm thời lượng thắng ngắn nhất của từng người. Sau đó tìm thời điểm sớm nhất người ấy đạt đúng thành tích đó.</p>
+<pre><b>SELECT</b> u.username, g.difficulty, g.won, g.duration_ms,
+       <em>MIN(g.played_at)</em> AS played_at
+<b>FROM</b> game_results g
+<b>JOIN</b> users u ON u.id = g.user_id
+<b>JOIN</b> (
+    <b>SELECT</b> user_id, <em>MIN(duration_ms)</em> AS best_time
+    <b>FROM</b> game_results
+    <b>WHERE</b> difficulty = ? AND won = TRUE AND rank_hidden = FALSE
+    <b>GROUP BY</b> user_id
+) b ON b.user_id = g.user_id AND b.best_time = g.duration_ms
+<b>WHERE</b> g.difficulty = ? AND g.won = TRUE AND g.rank_hidden = FALSE
+<b>GROUP BY</b> u.id, u.username, g.difficulty, g.won, g.duration_ms
+<b>ORDER BY</b> g.duration_ms, played_at, u.username
+<b>LIMIT</b> 100;</pre>
+<table class="kv compact"><thead><tr><th>Đọc theo ý nghĩa</th><th>Vì sao có dòng này?</th></tr></thead><tbody>
+<tr><td>1. WHERE bên trong</td><td>Giữ ván thắng ở cấp độ chọn và chưa bị ẩn. Ván thua 1.200 ms bị loại dù rất nhanh.</td></tr>
+<tr><td>2. GROUP BY và MIN</td><td>Gom các ván theo <code>user_id</code>. Trong từng nhóm, thời lượng nhỏ nhất được đặt tên <code>best_time</code>. Tập kết quả tạm này có bí danh <code>b</code>.</td></tr>
+<tr><td>3. Hai JOIN</td><td>Ghép <code>users u</code> để có tên. Ghép <code>b</code> với <code>g</code> đúng người và đúng thời lượng để lấy lại những ván lập kỷ lục. Một người có thể lập cùng kỷ lục nhiều lần.</td></tr>
+<tr><td>4. WHERE bên ngoài</td><td>Loại ván cùng thời lượng nhưng khác cấp độ, ván thua hoặc đã ẩn. Hai dấu <code>?</code> dùng cùng <code>difficulty.name()</code>.</td></tr>
+<tr><td>5. GROUP BY ngoài</td><td>Gộp những dòng đạt kỷ lục cùng người. <code>MIN(g.played_at)</code> chọn lần sớm nhất trong các dòng này. <code>AS played_at</code> đặt tên để hàm <code>read()</code> dùng chung với lịch sử.</td></tr>
+<tr><td>6. ORDER BY</td><td>Mặc định tăng dần. Nhanh hơn đứng trước. Bằng thời lượng thì ai đạt trước đứng trước. Trùng cả hai thì so tên theo quy tắc của cột.</td></tr>
+<tr><td>7. LIMIT 100</td><td>Tối đa 100 người. Java đánh hạng 1, 2, 3 theo thứ tự trả về. Người chỉ có ván thua ở cấp độ đã chọn sẽ vắng mặt.</td></tr>
+</tbody></table>
+<div class="warn"><strong>Vì sao không tính hai MIN ngay trên mọi ván thắng?</strong> An_07 thắng lúc 09:00 mất 14,5 giây và lúc 09:09 mất 9,2 giây. Hai MIN độc lập sẽ ghép sai 9,2 giây với 09:00. Phải chọn đúng các ván 9,2 giây trước khi lấy giờ sớm nhất.</div>
+</section>
+<section id="vdsql" data-group="Thực hành SQL" data-title="Thử tính bảng xếp hạng" data-ref="Dữ liệu mẫu trang 12 · GameResultDAO.leaderboard(Difficulty) · Đã đối chiếu trên MariaDB 10.4.32">
+<h2>Tự xếp hạng 9 ván mẫu</h2>
+<p class="lead">Chọn cấp độ Dễ. Tạm thời che bảng kết quả và thử trả lời vì sao người thắng lúc 09:00 chưa chắc đứng đầu, còn ván chỉ mất 1,2 giây không được tính.</p>
+<h3>Từ 9 ván đến 4 người</h3>
+<table class="kv"><thead><tr><th>Phép xử lý</th><th>Kết quả với bộ dữ liệu ở trang 12</th></tr></thead><tbody>
+<tr><td>Lọc ván thắng Dễ</td><td>Còn 6 dòng <b>11, 12, 13, 14, 16, 19</b>. Dòng 15 và 18 thua, dòng 17 thuộc cấp độ Khó.</td></tr>
+<tr><td>Lấy MIN theo người</td><td>An_07, Binh_08 và Chi_09 đều có kỷ lục 9.200 ms. Dung_10 có kỷ lục 11.000 ms. Bảng tạm b có 4 dòng.</td></tr>
+<tr><td>Ghép và lọc lại</td><td>Còn <b>12, 13, 14, 16, 19</b>. An_07 có hai ván cùng 9.200 ms. Điều kiện bên ngoài chặn cả dòng 17 và 18 vì chúng cũng khớp thời lượng kỷ lục của chủ ván.</td></tr>
+<tr><td>Gộp và xếp thứ tự</td><td>An_07 giữ giờ 09:09 thay vì 09:12. Binh_08 nhanh bằng An_07 nhưng đạt trước. Chi_09 đạt cùng lúc với An_07 nên thứ tự tên quyết định.</td></tr>
+</tbody></table>
+<h3>Thứ hạng cuối cùng ở mức Dễ</h3>
+<table class="compact"><thead><tr><th>Hạng</th><th>Người chơi</th><th>Giây</th><th>Giờ đạt</th><th>Lý do</th></tr></thead><tbody>
+<tr><td>1</td><td>Binh_08</td><td>9,200</td><td>09:05</td><td>Đạt sớm nhất trong ba người hòa.</td></tr>
+<tr><td>2</td><td>An_07</td><td>9,200</td><td>09:09</td><td>Tên đứng trước Chi_09.</td></tr>
+<tr><td>3</td><td>Chi_09</td><td>9,200</td><td>09:09</td><td>Cùng thời lượng và giờ với An_07.</td></tr>
+<tr><td>4</td><td>Dung_10</td><td>11,000</td><td>09:19</td><td>Mất nhiều thời gian chơi hơn.</td></tr>
+</tbody></table>
+<div id="simRank">
+<div class="row"><label for="level"><b>Thử đổi cấp độ</b></label><select id="level"><option value="EASY">Dễ</option><option value="MEDIUM">Trung bình</option><option value="HARD">Khó</option></select><label><input type="checkbox" id="badFilter"> Bỏ WHERE ngoài</label><label><input type="checkbox" id="hideDemo"> Ẩn hai ván Dễ 9,2 giây của An</label></div>
+<p class="hint">Phép mô phỏng chạy ngay trong trình duyệt với 9 ván giả lập. Không có kết nối CSDL.</p>
+<div id="rankOut" aria-live="polite"></div><p id="rankReason"></p></div>
+<h3>Đọc kết quả như người chấm bài</h3>
+<p>Chọn một dòng, chẳng hạn hạng 2. Tra ngược về An_07 trong bảng ở trang 12. Dòng 13 và 14 cùng 9.200 ms, nên giữ thời điểm của dòng 13. Dòng 11 đạt sớm hơn nhưng mất nhiều thời gian hơn. Cách đối chiếu này giúp kiểm tra cả thời lượng lẫn giờ lập kỷ lục.</p>
+<p><b>Nếu chọn Khó hoặc Trung bình?</b> Khó có một dòng là An_07, 9.200 ms, lúc 08:30. Trung bình chưa có ván thắng nên trả bảng rỗng.</p>
+<p><b>Nếu bỏ điều kiện WHERE bên ngoài?</b> Khi chọn Dễ, ván Khó của An_07 và ván thua của Binh_08 cũng có 9.200 ms. Chúng khớp hai điều kiện JOIN, rồi tạo thêm nhóm do khác cấp độ hoặc khác kết quả. Bảng sẽ có 6 dòng thay vì 4.</p>
+<div class="note"><strong>Câu chốt để trình bày</strong> · Lịch sử lấy nhiều ván của một người. Bảng xếp hạng lấy một thành tích tốt nhất của nhiều người. Cả hai đọc cùng bảng kết quả, vì vậy không cần lưu riêng một bảng thứ hạng.</div>
+</section>
+<section id="kiemtra" data-group="Thực hành SQL" data-title="Đọc các câu SQL kiểm tra" data-ref="docs/KIEM_THU.md mục 4, dòng 149 · sql/schema.sql · Truy vấn minh họa thêm được ghi riêng">
+<h2>Giải thích các lệnh kiểm tra CSDL</h2>
+<p class="lead">Các câu sau nằm trong tài liệu kiểm thử để kiểm tra sau khi cài đặt. Bạn có thể đọc chúng trong phpMyAdmin bằng tài khoản phù hợp. Game không chạy cả danh sách này sau mỗi ván.</p>
+<h3>Cấu trúc và chỉ mục</h3>
+<pre><b>SELECT</b> VERSION();
+<b>USE</b> do_min;
+<b>SHOW CREATE TABLE</b> users;
+<b>SHOW CREATE TABLE</b> game_results;
+<b>SHOW INDEX FROM</b> game_results;</pre>
+<ul>
+<li><code>VERSION()</code> cho biết máy chủ thực tế. <code>USE</code> chọn CSDL làm việc.</li>
+<li>Hai lệnh <code>SHOW CREATE TABLE</code> trả câu định nghĩa của bảng đang có. Đối chiếu với trang 8 và 9 để biết cột, khóa và ràng buộc đã được tạo đúng chưa.</li>
+<li><code>SHOW INDEX</code> liệt kê chỉ mục. Xem <code>Key_name</code> để tìm tên, <code>Seq_in_index</code> để biết thứ tự từng cột trong chỉ mục ghép.</li>
+</ul>
+<h3>Dữ liệu và lỗi ghi trùng</h3>
+<pre><b>SELECT</b> id, username, LEFT(password_hash, 22) AS hash_prefix
+<b>FROM</b> users;
+
+<b>SELECT</b> id, game_id, user_id, difficulty, won, duration_ms, played_at
+<b>FROM</b> game_results <b>ORDER BY</b> id DESC <b>LIMIT</b> 20;
+
+<b>SELECT</b> game_id, COUNT(*) <b>FROM</b> game_results
+<b>GROUP BY</b> game_id <b>HAVING</b> COUNT(*) &gt; 1;</pre>
+<ol>
+<li><code>LEFT(..., 22)</code> lấy 22 ký tự đầu để xem định dạng chuỗi băm. <code>AS hash_prefix</code> đặt tiêu đề cho cột. Khi trình chiếu, dùng dữ liệu mẫu và tránh để lộ thông tin người dùng.</li>
+<li>Truy vấn thứ hai trả tối đa 20 dòng theo ID giảm dần, hữu ích để kiểm tra ván vừa ghi. Ván lưu lại muộn có thể có ID lớn nhưng kết thúc sớm. Lịch sử trong game ưu tiên <code>played_at</code>.</li>
+<li><code>GROUP BY game_id</code> gom theo UUID. <code>COUNT(*)</code> đếm số dòng trong từng nhóm. <code>HAVING</code> lọc sau khi đã đếm. Mong đợi 0 dòng khi mỗi ván chỉ lưu một lần. <code>WHERE</code> lọc dòng trước khi nhóm.</li>
+</ol>
+<p><b>Sau khi truy vấn xong</b> · DAO dùng <code>try-with-resources</code> để Java tự đóng tập kết quả, câu lệnh và kết nối kể cả khi có lỗi. <code>UiTasks.message()</code> chuyển lỗi thành thông báo, ví dụ 1045 khi sai thông tin JDBC, 1049 khi thiếu CSDL và 1146 khi thiếu bảng.</p>
+<div class="note"><strong>Hai cách kiểm tra bổ sung</strong><p><code>SELECT COUNT(*) FROM do_min.users</code> đếm tài khoản mà không cần hiện tên. Trong một bài thử ghi riêng trên InnoDB, <code>START TRANSACTION</code> mở giao dịch và <code>ROLLBACK</code> hoàn tác thay đổi dữ liệu chưa xác nhận. DAO của game ghi bằng một INSERT cho mỗi thao tác, không tự gọi cặp lệnh thử nghiệm này.</p></div>
+</section>
+<section id="review" data-group="Kiểm thử" data-title="Kết quả thật và điểm còn thiếu" data-ref="test.bat · TestRunner.java 16 · AuthFrame.java 41 · NavigationTest.java 38 · SwingSmokeTest.java 138, 351">
+<h2>Đồ án đã kiểm chứng đến đâu?</h2>
+<p class="lead">Kiểm tra bản có quản trị trên Windows, JDK 25.0.5 và chuỗi biên dịch <code>--release 17</code>. Hai ca quản trị dùng một máy chủ MariaDB 10.4.32 riêng.</p>
+<h3>Kết quả khi chạy <code>test.bat</code></h3>
+<table class="compact"><thead><tr><th>Nhóm JUnit</th><th>Đạt / tổng</th><th>Phần được kiểm tra</th></tr></thead><tbody>
+<tr><td>GameEngineTest</td><td>17 / 17</td><td>Lượt đầu, số mìn, biên, BFS, cờ, thắng thua, giờ.</td></tr>
+<tr><td>PasswordHasherTest</td><td>2 / 2</td><td>Salt khác nhau, xác minh đúng sai và chuỗi hỏng.</td></tr>
+<tr><td>ValidationTest</td><td>3 / 3</td><td>Tên tài khoản và hai giới hạn độ dài mật khẩu.</td></tr>
+<tr><td>DatabaseConnectionTest</td><td>4 / 4</td><td>Lỗi cấu hình và chọn driver, không cần DB đang chạy.</td></tr>
+<tr><td>SwingSmokeTest</td><td>4 / 4</td><td>Biểu mẫu, bàn nhỏ, thao tác và trạng thái bàn.</td></tr>
+<tr><td>NavigationTest</td><td>2 / 2</td><td>Đóng mở cửa sổ và giữ cấp độ khi quay lại.</td></tr>
+<tr><td>AdminIntegrationTest</td><td>2 / 2</td><td>Đăng nhập admin, khóa tài khoản, kiểm duyệt, kiểm tra quyền JDBC.</td></tr>
+<tr><td>Tổng</td><td><b>34 / 34</b></td><td>Đạt toàn bộ khi cấu hình CSDL thử nghiệm.</td></tr>
+</tbody></table>
+<div class="note"><strong>Khi chỉ chạy test.bat</strong> · Hai ca tích hợp sẽ tự bỏ qua nếu chưa cấu hình CSDL thử nghiệm. Hai ca Swing từng hỏng do đổi chữ trên nút “Khách” nay tìm bằng tên thành phần ổn định.</div>
+<h3>Ba bằng chứng nên đưa ra khi bảo vệ</h3>
+<ul>
+<li><b>Ô đầu an toàn.</b> Test duyệt mọi tọa độ của ba cấp độ, mỗi tọa độ dùng 5 hạt giống ngẫu nhiên. Tổng cộng <code>(81 + 144 + 256) × 5 = 2.405</code> bàn trong 3 ca tham số hóa.</li>
+<li><b>Thuật toán có thể kiểm lại.</b> <code>Board.withMines()</code> tạo bàn cố định cho test. <code>LongSupplier</code> cho phép truyền đồng hồ giả để kiểm tra thời lượng mà không cần chờ.</li>
+<li><b>JDBC.</b> Đã chạy kiểm tra kết nối, lịch sử và xếp hạng với MariaDB 10.4.32. Ví dụ 9 dòng đã được kiểm bằng truy vấn chỉ đọc, tách khỏi dữ liệu thật. Trước đó, đăng ký, đăng nhập và gửi lại ván đã được thử trên CSDL riêng.</li>
+</ul>
+<h3>Hạn chế và thứ tự cải tiến</h3>
+<p><b>Ưu tiên giao diện.</b> Menu 760 × 600 có thể chồng nút. Cột ngày được định dạng thành chuỗi nên bấm sắp xếp có thể sai thứ tự tháng. Nên dùng bố cục co giãn và sắp theo kiểu thời gian.</p>
+<p><b>Phạm vi kiểm thử.</b> Swing vẫn có ca dùng bàn ngẫu nhiên nên có thể thắng ngay lần đầu ở mức Dễ. Thành tích do máy người chơi gửi. Ván dở và kết quả chưa lưu sẽ mất khi đóng chương trình.</p>
+</section>
+<section id="demo" data-group="Bảo vệ đồ án" data-title="Kịch bản trình bày 5 phút" data-ref="README.md · run.bat · DoMin.launch · App.java · Board.java · GameEngine.java · GameResultDAO.java">
+<h2>Kịch bản nói và demo trong 5 phút</h2>
+<p class="lead">Chuẩn bị sẵn cửa sổ game, trang minh họa BFS và truy vấn xếp hạng. Mỗi mốc dưới đây gồm ý cần nói và thao tác để người nghe nhìn thấy bằng chứng.</p>
+<div class="lab"><h4>Trước khi bắt đầu</h4><p>Dùng JDK 17 trở lên. Chạy <code>run.bat</code> từ dự án hoặc chọn <code>DoMin.launch</code> trong Eclipse. <code>build.bat</code> chỉ biên dịch. Dự án dùng thư viện trong <code>lib/</code>. Mở MariaDB nếu demo tài khoản. Đặt thư mục làm việc ở gốc dự án để đọc được cấu hình. Không trình chiếu mật khẩu JDBC.</p></div>
+<h3>0:00 đến 0:35 &nbsp;·&nbsp; Mục tiêu</h3>
+<p>“Nhóm em xây dựng trò Dò mìn bằng Java Swing. Mục tiêu của người chơi là mở hết các ô an toàn dựa vào số mìn xung quanh. Nhóm em giải quyết ba vấn đề là tạo bàn công bằng ở lượt đầu, mở lan vùng trống và quản lý thành tích theo tài khoản.”</p>
+<h3>0:35 đến 1:20 &nbsp;·&nbsp; Giao diện và phân lớp</h3>
+<p>“Em có thể chơi khách khi không có CSDL. Nếu đăng nhập, kết quả thắng và thua sẽ được lưu. Đây là ba cấp độ. Với bàn Dễ, 81 ô trừ 10 mìn còn 71 ô phải mở.”</p>
+<p class="hint">Thao tác · Kiểm tra kết nối, vào menu bằng tài khoản demo nếu có, chọn Dễ. Chỉ ra GameFrame nhận sự kiện, GameEngine quyết định trạng thái và Board quản lý ô.</p>
+<h3>1:20 đến 2:45 &nbsp;·&nbsp; Minh họa thuật toán</h3>
+<p>“Em đặt cờ trước, đồng hồ vẫn ở 0. Em gỡ cờ và mở ô. Chương trình loại ô vừa chọn, trộn các vị trí còn lại rồi lấy đủ số mìn. Mỗi ô được đếm tối đa tám hàng xóm. Nếu ô mở là 0, chương trình dùng một hàng đợi, mở các ô kề an toàn và chỉ đưa ô 0 vào chờ xét tiếp. Vì thế lan đến biên số rồi dừng.”</p>
+<p class="hint">Thao tác · Nếu lượt đầu hiện số, giải thích ngay “an toàn vẫn có thể có số”. Chuyển sang ví dụ cố định ở trang 5. Đừng phụ thuộc việc thắng một bàn ngẫu nhiên ngay trên sân khấu.</p>
+<h3>2:45 đến 4:05 &nbsp;·&nbsp; Lưu ván và xếp hạng</h3>
+<p>“Một người có nhiều ván. Java tạo UUID cho mỗi ván để thử lưu lại vẫn chỉ có một kết quả. Lịch sử lọc theo tài khoản. Bảng xếp hạng chỉ lấy ván thắng ở cấp độ đã chọn, tìm thời lượng nhỏ nhất của từng người rồi lấy lần đạt kỷ lục sớm nhất.”</p>
+<p class="hint">Thao tác · Mở lịch sử và xếp hạng. Nếu chưa có dữ liệu, giới thiệu rõ bảng ở trang 14 là ví dụ giả lập. Dùng hai ván của An_07 để giải thích JOIN.</p>
+<h3>4:05 đến 5:00 &nbsp;·&nbsp; Kiểm thử và kết luận</h3>
+<p>“Bản hiện tại đạt 34 ca khi chạy với MariaDB thử nghiệm. Em có thể đăng nhập admin, tìm người chơi rồi minh họa ẩn một ván. Ván vẫn hiện trong lịch sử, còn xếp hạng chuyển sang thành tích thắng kế tiếp.”</p>
+</section>
+<section id="hoi" class="tight" data-group="Bảo vệ đồ án" data-title="12 câu hỏi tự luyện" data-ref="Tra lại trang 2 đến 7 về Java, trang 8 đến 15 về SQL và trang 16 về kiểm thử">
+<h2>12 câu hỏi tự luyện</h2>
+<p class="lead">Thử trả lời mỗi câu trong 15 đến 20 giây. Nêu quy tắc, chỉ ra đúng hàm hoặc câu SQL rồi đưa một ví dụ.</p>
+<div class="live row"><button id="answers">Hiện tất cả đáp án</button><a href="#tomtat">Về mục lục</a></div>
+<details><summary>01 &nbsp; Điểm khác giữa Cell, Board, GameEngine và GameFrame?</summary><p>Cell giữ dữ liệu một ô. Board thao tác trên ma trận. GameEngine quyết định khi nào được mở, khi nào thắng thua và chốt giờ. GameFrame nhận chuột, vẽ kết quả và gọi lưu.</p></details>
+<details><summary>02 &nbsp; Làm sao vừa đủ số mìn vừa bảo đảm lượt đầu an toàn?</summary><p>Board loại đúng một vị trí khỏi danh sách không lặp, trộn rồi lấy M phần tử. Vì M nhỏ hơn tổng số ô nên luôn đủ chỗ. Ô được chọn có thể là ô số.</p></details>
+<details><summary>03 &nbsp; Vì sao BFS phù hợp? DFS có làm được không?</summary><p>Cả BFS và DFS đều có thể tìm vùng liên thông. BFS dùng hàng đợi rõ ràng và tránh đệ quy sâu. DFS dùng ngăn xếp tường minh cũng khả thi. BFS ở đây phục vụ mở vùng trống.</p></details>
+<details><summary>04 &nbsp; Tại sao không cần mảng visited? Có bị đếm trùng không?</summary><p>revealSafe đánh dấu revealed ngay khi mở và tăng biến đếm đúng một lần. Các hàng xóm gặp lại ô đó sẽ bỏ qua. Mỗi ô 0 chỉ có thể vào hàng đợi một lần.</p></details>
+<details><summary>05 &nbsp; Đặt đúng tất cả cờ đã thắng chưa?</summary><p>Chưa chắc. Điều kiện là revealedSafe bằng tổng ô trừ số mìn. Một cờ cắm sai trên ô an toàn còn đóng sẽ cản chiến thắng đến khi bỏ cờ và mở ô đó.</p></details>
+<details><summary>06 &nbsp; Vì sao Timer chạy 100 ms mà kết quả lại có mili giây?</summary><p>Timer chỉ cập nhật nhãn. GameEngine dùng chênh lệch nanoTime và đổi sang mili giây. Thời lượng chốt tại lúc thắng hoặc thua, không tính thời gian chờ lưu.</p></details>
+<details><summary>07 &nbsp; CSDL chậm thì giao diện xử lý ra sao?</summary><p>UiTasks dùng SwingWorker. doInBackground thực hiện JDBC hoặc băm mật khẩu. done trả kết quả về EDT để cập nhật giao diện. Khi đang lưu, giao diện khóa chơi lại và rời bàn.</p></details>
+<details><summary>08 &nbsp; PreparedStatement và băm mật khẩu có cùng mục đích không?</summary><p>PreparedStatement tách tham số khỏi cú pháp truy vấn. PBKDF2 tạo giá trị xác minh mật khẩu để không lưu mật khẩu gốc của người chơi. Hai cơ chế xử lý hai việc khác nhau.</p></details>
+<details><summary>09 &nbsp; Vì sao bảng kết quả có cả id, user_id và game_id?</summary><p>id định danh dòng. user_id chỉ chủ tài khoản. game_id được tạo trước khi lưu để nhận ra cùng một ván ở nhiều lần gửi. ID tự tăng một mình không ngăn ghi trùng.</p></details>
+<details><summary>10 &nbsp; Nếu đang chơi mà MariaDB tắt thì sao?</summary><p>Bàn cờ vẫn hoạt động trong RAM. Nếu lưu lỗi, UI giữ kết quả và cho thử lại cùng UUID. Nếu người chơi xác nhận rời bàn khi chưa lưu, kết quả không còn để thử lại.</p></details>
+<details><summary>11 &nbsp; Tại sao truy vấn hạng cần JOIN và hai lần lọc?</summary><p>Truy vấn con chỉ cho biết người và thời lượng tốt nhất. JOIN tìm ván đạt thời lượng đó. Lọc lại để loại ván khác độ khó hoặc ván thua vô tình có cùng thời lượng.</p></details>
+<details><summary>12 &nbsp; Cải tiến nào có thể chứng minh được hiệu quả ngay?</summary><p>Gắn định danh ổn định cho nút khách rồi chạy lại hai ca lỗi. Thêm test thay đổi kích thước menu, kiểm tra mỗi lần nhấp trúng đúng nút và sắp xếp ngày qua hai tháng.</p></details>
+</section>
+<section id="admin" data-group="Quản trị" data-title="Ba tab quản trị" data-ref="AuthFrame.java · AdminFrame.java · UserDAO.java · AdminDAO.java · README.md">
+<h2>Admin quản lý gì trong game?</h2>
+<p class="lead">Admin dùng chung màn hình đăng nhập. Tài khoản đăng ký có vai trò PLAYER. Tài khoản được người quản trị CSDL nâng lên ADMIN sẽ mở cửa sổ quản trị.</p>
+<div class="flow"><b>AuthFrame</b><i>→</i><b>UserDAO</b><i>→</i><b>User.role()</b><i>→</i><b>MainFrame / AdminFrame</b></div>
+<table class="kv"><thead><tr><th>Tab</th><th>Thao tác chính</th></tr></thead><tbody>
+<tr><td>Tổng quan</td><td>Đếm tài khoản, ván hoàn tất, thắng và thua. Bộ lọc ngày và cấp độ áp dụng cho số ván.</td></tr>
+<tr><td>Người chơi</td><td>Tìm theo tên, lọc khóa, xem lịch sử và đổi trạng thái khóa của người chơi. Lần đăng nhập tiếp theo sẽ đọc trạng thái mới.</td></tr>
+<tr><td>Kết quả ván chơi</td><td>Lọc theo tên, cấp độ, thắng thua, trạng thái ẩn. Có thể ẩn ván thắng kèm lý do hoặc khôi phục thành tích.</td></tr>
+</tbody></table>
+<h3>Thao tác ẩn đi qua những lớp nào?</h3>
+<ol><li><code>AdminFrame</code> đọc ID từ dòng đang chọn và yêu cầu lý do tối đa 255 ký tự.</li>
+<li><code>UiTasks</code> chạy <code>AdminDAO.setRankHidden()</code> bằng SwingWorker. SQL kiểm tra người thao tác vẫn có vai trò admin và ván đích là ván thắng.</li>
+<li><code>GameResultDAO.leaderboard()</code> loại ván ẩn ở cả hai phần của truy vấn. Câu truy vấn lịch sử vẫn đọc dòng đó.</li></ol>
+<div class="lab"><h4>Ví dụ có hai ván thắng</h4><p>An thắng Dễ trong 9,2 và 14,5 giây. Khi admin ẩn ván 9,2 giây, thành tích của An đổi thành 14,5 giây. Khôi phục sẽ đưa thành tích về 9,2 giây. Hai ván vẫn hiện trong lịch sử.</p></div>
+<h3>Đếm giao diện và đọc thư mục</h3>
+<p>Có 6 giao diện chơi và tài khoản cùng 3 tab quản trị. Chúng được triển khai bằng 5 lớp cửa sổ. <code>src/</code> chứa mã Swing, luật chơi và JDBC. <code>test/</code> chứa JUnit. <code>sql/</code> chứa các script triển khai, <code>config/</code> chứa mẫu kết nối, và <code>docs/</code> chứa báo cáo, sơ đồ và sổ tay.</p>
+</section>
+<section id="admin-sql" data-group="SQL quản trị" data-title="SQL quản trị và nâng cấp" data-ref="sql/upgrade-admin.sql · sql/create-admin-user.sql.example · AdminDAO.java · GameResultDAO.java">
+<h2>Các câu SQL dùng trong quản trị</h2>
+<p class="lead">Ứng dụng vẫn dùng hai bảng của <code>do_min</code>. Tài khoản JDBC quản trị chỉ đọc dữ liệu cần để vận hành ba tab và chỉ sửa các cột trạng thái.</p>
+<table class="kv compact"><thead><tr><th>Phương thức</th><th>Cách đọc câu SQL</th></tr></thead><tbody>
+<tr><td>verifyAccess</td><td><code>SELECT id FROM users</code> với ID và tên của phiên hiện tại, role ADMIN và <code>is_locked=FALSE</code>.</td></tr>
+<tr><td>overview</td><td><code>COUNT(id)</code> đếm tài khoản. <code>COUNT(CASE WHEN …)</code> đếm riêng thắng và thua. Lọc từ đầu ngày bắt đầu đến trước đầu ngày kế tiếp của ngày kết thúc.</td></tr>
+<tr><td>players</td><td><code>LOCATE</code> tìm tên chứa từ khóa, <code>LOWER</code> để tìm không phân biệt hoa thường. Truy vấn con đếm số ván của từng ID.</td></tr>
+<tr><td>results</td><td><code>JOIN users</code> lấy tên người chơi cho mỗi ván. Sắp theo ngày kết thúc rồi ID giảm dần. Hai danh sách đọc 101 dòng để hiển thị 100 dòng và xác định có trang sau.</td></tr>
+<tr><td>setPlayerLocked</td><td><code>UPDATE users</code> đổi <code>is_locked</code> theo ID. Điều kiện chỉ cho khóa hoặc mở khóa tài khoản PLAYER. Phép JOIN kiểm tra vai trò của admin đang thao tác.</td></tr>
+<tr><td>setRankHidden</td><td><code>UPDATE game_results</code> chỉ đổi cờ ẩn và lý do trên ván thắng được chọn. Khi khôi phục, lý do về NULL.</td></tr>
+</tbody></table>
+<h3>Cài mới hoặc nâng cấp</h3>
+<p><code>schema.sql</code> chứa cả bốn trường mới. <code>upgrade-admin.sql</code> tra <code>information_schema.COLUMNS</code> để nhận biết cột đã có và đổi tên <code>locked</code> cũ nếu cần. <code>PREPARE</code> và <code>EXECUTE</code> chạy câu lệnh tương ứng. Sao lưu trước khi nâng cấp dữ liệu đang dùng.</p>
+<p><code>create-app-user.sql.example</code> cấp quyền thêm theo cột cho game. <code>create-admin-user.sql.example</code> cấp quyền <code>UPDATE</code> theo cột cho tác vụ quản trị. Hai tệp JDBC thật trong <code>config/</code> được Git bỏ qua.</p>
+<div class="note"><b>Điểm nên nhấn mạnh khi báo cáo</b><p>Vai trò ADMIN nằm trong bảng tài khoản game. Quyền SQL thuộc về một tài khoản JDBC riêng. Hai quyền phối hợp để mở màn hình đúng người và giới hạn các thao tác cập nhật mà kết nối có thể thực hiện.</p></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pages=Array.from(document.querySelectorAll('main section'));
+const pad=n=>String(n).padStart(2,'0');
+pages.forEach((page,i)=>{
+ const no=pad(i+1);
+ page.insertAdjacentHTML('afterbegin','<header><b><span class="logo"></span>Dò mìn / Java Swing</b><span>'+page.dataset.group+'</span></header>');
+ page.insertAdjacentHTML('beforeend','<footer><span>'+page.dataset.ref+'</span><span>'+no+' / '+pages.length+'</span></footer>');
+ $('jump').add(new Option(no+' · '+page.dataset.title,page.id));
+});
+$('jump').onchange=e=>{location.hash=e.target.value};
+function highlight(){
+ const now=pages.reduce((acc,p)=>p.getBoundingClientRect().top<=90?p:acc,pages[0]);
+ $('jump').value=now.id;
+ $('progress').style.width=(100*(pages.indexOf(now)+1)/pages.length)+'%';
+}
+addEventListener('scroll',highlight,{passive:true});
+addEventListener('load',highlight);
+$('print').onclick=()=>window.print();
+const questions=[...document.querySelectorAll('details')];
+function toggleAnswers(show){questions.forEach(d=>d.open=show); $('answers').textContent=show?'Ẩn tất cả đáp án':'Hiện tất cả đáp án'}
+$('answers').onclick=()=>toggleAnswers(!questions.every(d=>d.open));
+let prevDetails;
+addEventListener('beforeprint',()=>{prevDetails=questions.map(q=>q.open);questions.forEach(q=>q.open=true)});
+addEventListener('afterprint',()=>{if(prevDetails)questions.forEach((q,i)=>q.open=prevDetails[i])});
+const positions=Array.from({length:20},(_,i)=>i);
+const mines=[3,13];
+function nearby(i){
+ const near=[];
+ for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+  const r=Math.floor(i/5)+dy,c=i%5+dx;
+  if((dy||dx)&&r>=0&&r<4&&c>=0&&c<5)near.push(r*5+c);
+ }
+ return near;
+}
+const counts=positions.map(i=>nearby(i).filter(j=>mines.includes(j)).length);
+function draw(id,kind,s){
+ $(id).replaceChildren();
+ for(const i of positions){
+  const tile=document.createElement('span');
+  let face=counts[i],color=['zero','one','two'][face];
+  if(mines.includes(i)){face='*';color='mine'}
+  if(kind==='index'){face=i;color=i===0?'queued':mines.includes(i)?'mine':''}
+  if(kind==='step'){
+   if(!s.open.includes(i)){face=i;color='closed'}
+   if(s.q.includes(i))color='queued';
+   if(s.flag&&i===6){face='F';color='mine'}
+   if(s.out===i)color+=' picked';
+  }
+  if(kind==='cover'&&[3,4,8,9,14,19].includes(i)){face='';color='closed'}
+  if(kind==='cover'&&i===3){face='F';color='mine'}
+  tile.className=color;tile.textContent=face;
+  tile.title='Mã '+i+' · ('+Math.floor(i/5)+', '+i%5+')';
+  $(id).append(tile);
+ }
+}
+function trace(flag){
+ const q=[],open=[],states=[];
+ const reveal=i=>{open.push(i);if(counts[i]===0)q.push(i)};
+ const take=(out,fresh)=>states.push({out,fresh,flag,open:open.slice(),q:q.slice()});
+ reveal(0);take(null,[0]);
+ while(q.length){
+  const out=q.shift(),fresh=[];
+  for(const y of nearby(out))if(!open.includes(y)&&!mines.includes(y)&&!(flag&&y===6)){reveal(y);fresh.push(y)}
+  take(out,fresh);
+ }
+ return states;
+}
+draw('mark','cover');draw('indices','index');draw('solution','solution');
+const logs=trace(false);
+draw('staticBfs','step',logs[1]);
+function row(cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function queue(q){return '['+q.join(', ')+']'}
+$('bfsLog').innerHTML=logs.map(s=>row([s.out===null?'Khởi đầu':s.out,s.fresh.join(', ')||'Không thêm',queue(s.q),s.open.length])).join('');
+let step=0,states=logs;
+function showStep(n){
+ step=Math.max(0,Math.min(n,states.length-1));
+ const s=states[step];draw('stepBoard','step',s);
+ $('phase').textContent='Bước '+step+' / '+(states.length-1);
+ $('what').textContent=step===0?'Mở ô 0. Số mìn kề bên bằng 0 nên đưa mã 0 vào hàng đợi.':'Lấy mã '+s.out+' ra. '+(s.fresh.length?'Mở thêm các ô có mã '+s.fresh.join(', ')+'.':'Không có ô mới để mở.')+(s.q.length?'':' Hết hàng đợi, lượt mở dừng lại.');
+ $('qState').textContent=queue(s.q);
+ $('nOpen').textContent='Đã mở '+s.open.length+' / 18 ô an toàn';
+ $('prev').disabled=step===0;
+ $('next').disabled=$('last').disabled=step===states.length-1;
+}
+$('prev').onclick=()=>showStep(step-1);
+$('next').onclick=()=>showStep(step+1);
+$('last').onclick=()=>showStep(states.length-1);
+$('reset').onclick=()=>showStep(0);
+$('flag').onchange=()=>{states=trace($('flag').checked);showStep(0)};
+showStep(0);
+const names={7:'An_07',8:'Binh_08',9:'Chi_09',10:'Dung_10'};
+const games=[[11,7,"EASY",1,14500,"09:00"],[12,8,"EASY",1,9200,"09:05"],[13,7,"EASY",1,9200,"09:09"],[14,7,"EASY",1,9200,"09:12"],[15,7,"EASY",0,1200,"09:15"],[16,9,"EASY",1,9200,"09:09"],[17,7,"HARD",1,9200,"08:30"],[18,8,"EASY",0,9200,"08:20"],[19,10,"EASY",1,11000,"09:19"]].map(([id,user,level,won,ms,at])=>({id,user,level,won,ms,at,name:names[user]}));
+$('rawRows').innerHTML=games.map(g=>row([g.id,g.user,g.name,g.level,g.won,g.ms,g.at])).join('');
+function rank(){
+ const level=$('level').value,omit=$('badFilter').checked;
+ const hidden=$('hideDemo').checked;
+ const keep=g=>g.level===level&&g.won===1&&!(hidden&&(g.id===13||g.id===14));
+ const best=new Map(),groups=new Map();
+ for(const g of games.filter(keep))best.set(g.user,Math.min(best.get(g.user)??Infinity,g.ms));
+ for(const g of games){
+  if(best.get(g.user)!==g.ms||(!omit&&!keep(g)))continue;
+  const k=[g.user,g.level,g.won,g.ms].join('|');
+  if(!groups.has(k)||g.at<groups.get(k).at)groups.set(k,g);
+ }
+ const top=[...groups.values()].sort((a,b)=>a.ms-b.ms||a.at.localeCompare(b.at)||a.name.localeCompare(b.name)).slice(0,100);
+ $('rankOut').innerHTML=top.length?'<table class="compact"><thead><tr><th>Hạng</th><th>Người</th><th>ms</th><th>Giờ</th><th>Ván</th></tr></thead><tbody>'+top.map((g,i)=>row([i+1,g.name,g.ms,g.at,(keep(g)?'':'<strong class="red">Sai · </strong>')+g.level+(g.won?' thắng':' thua')])).join('')+'</tbody></table>':'<p>Không có ván thắng ở cấp độ này.</p>';
+ const bad=top.filter(g=>!keep(g));
+ $('rankReason').textContent=bad.length?'Bỏ điều kiện ngoài làm lọt '+bad.length+' dòng khớp người và thời lượng nhưng không đủ điều kiện.':'Có '+top.length+' người đạt điều kiện.'+(hidden&&level==='EASY'?' Thành tích của An đổi từ 9.200 ms sang 14.500 ms.':' Mỗi người xuất hiện tối đa một lần.');
+}
+$('level').onchange=$('badFilter').onchange=$('hideDemo').onchange=rank;rank();
+</script>
+</body>
+</html>
