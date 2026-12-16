@@ -41,15 +41,21 @@ public final class UserDAO {
         try (var connection = database.open();
                 var statement =
                         connection.prepareStatement(
-                                "SELECT id, username, password_hash FROM users WHERE username ="
-                                        + " ?")) {
+                                "SELECT id, username, password_hash, `role`, is_locked"
+                                        + " FROM users WHERE username = ?")) {
             statement.setQueryTimeout(8);
             statement.setString(1, username);
             try (var result = statement.executeQuery()) {
                 if (result.next()
-                        && PasswordHasher.verify(password, result.getString("password_hash")))
+                        && PasswordHasher.verify(password, result.getString("password_hash"))) {
+                    if (result.getBoolean("is_locked"))
+                        throw new IllegalArgumentException("Tài khoản đã bị khóa.");
                     return Optional.of(
-                            new User(result.getLong("id"), result.getString("username")));
+                            new User(
+                                    result.getLong("id"),
+                                    result.getString("username"),
+                                    User.Role.valueOf(result.getString("role"))));
+                }
                 return Optional.empty();
             }
         }

@@ -1,0 +1,10 @@
+-- Chạy sau schema.sql hoặc upgrade-admin.sql. Điền mật khẩu JDBC riêng của máy quản trị.
+CREATE USER IF NOT EXISTS 'domin_admin_app'@'127.0.0.1' IDENTIFIED BY 'THAY_BANG_MAT_KHAU_RIENG';
+GRANT SELECT (id, username, created_at, `role`, is_locked), UPDATE (is_locked)
+    ON do_min.users TO 'domin_admin_app'@'127.0.0.1';
+GRANT SELECT (id, user_id, difficulty, won, duration_ms, played_at, rank_hidden, rank_hidden_reason),
+      UPDATE (rank_hidden, rank_hidden_reason)
+    ON do_min.game_results TO 'domin_admin_app'@'127.0.0.1';
+
+-- Sau khi xác nhận tên tài khoản game, dùng tài khoản quản trị CSDL để chạy lệnh:
+-- UPDATE do_min.users SET `role` = 'ADMIN' WHERE username = 'TEN_TAI_KHOAN_GAME';

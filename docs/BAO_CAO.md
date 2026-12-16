@@ -16,7 +16,7 @@ Dò mìn là trò chơi logic trên một lưới ô chứa các mìn được g
 
 ### 1.2. Mục tiêu
 
-Xây dựng ứng dụng Java Swing chạy độc lập trên Windows, mở được trong Eclipse như Java Project, bảo đảm luật chơi chính xác và phản hồi giao diện tốt. Người dùng có thể đăng ký, đăng nhập, chơi ba cấp độ, xem lịch sử cá nhân và so sánh thời gian thắng qua bảng xếp hạng. Dữ liệu tài khoản và kết quả lưu trong MariaDB/MySQL của XAMPP thông qua JDBC.
+Xây dựng ứng dụng Java Swing chạy độc lập trên Windows, mở được trong Eclipse như Java Project, bảo đảm luật chơi chính xác và phản hồi giao diện tốt. Người dùng có thể đăng ký, đăng nhập, chơi ba cấp độ, xem lịch sử cá nhân và so sánh thời gian thắng qua bảng xếp hạng. Admin xem thống kê, quản lý trạng thái tài khoản và kiểm duyệt thành tích. Dữ liệu lưu trong MariaDB hoặc MySQL thông qua JDBC.
 
 ### 1.3. Phạm vi và công nghệ
 
@@ -30,14 +30,14 @@ Xây dựng ứng dụng Java Swing chạy độc lập trên Windows, mở đư
 
 ### 2.1. Đối tượng sử dụng
 
-Người chơi muốn giải trí và theo dõi thành tích. Tài khoản đăng nhập được lưu ván thắng/thua, khách chỉ sử dụng luật chơi. Quản trị XAMPP chuẩn bị schema và tài khoản JDBC; đây là thao tác triển khai ngoài ứng dụng, không có màn hình quản trị riêng.
+Người chơi dùng tài khoản để lưu ván và theo dõi thành tích. Khách có thể chơi và xem xếp hạng khi có kết nối. Admin của game dùng ba tab quản trị. Người quản trị CSDL chuẩn bị schema, tài khoản JDBC và nâng vai trò của tài khoản game được chọn.
 
 ### 2.2. Yêu cầu chức năng
 
 | Mã | Chức năng | Tiêu chí nghiệm thu |
 |---|---|---|
 | CN01 | Đăng ký | Tên hợp lệ, không trùng, mật khẩu xác nhận đúng; lưu chuỗi băm có muối |
-| CN02 | Đăng nhập / đăng xuất | Đúng thông tin vào menu, sai thông tin báo dễ hiểu; đăng xuất về màn hình đầu |
+| CN02 | Đăng nhập / đăng xuất | Người chơi vào menu, admin vào quản trị. Tài khoản bị khóa không đăng nhập được. Đăng xuất về màn hình đầu. |
 | CN03 | Chọn cấp độ | Dễ 9×9/10; Trung bình 12×12/20; Khó 16×16/40 |
 | CN04 | Mở ô và cờ | Trái mở, phải đặt/gỡ; ô có cờ không mở, ô đã mở không đặt cờ |
 | CN05 | Bảo vệ lượt đầu | Chỉ đặt mìn sau lần mở hợp lệ, loại trừ đúng ô được mở |
@@ -48,12 +48,15 @@ Người chơi muốn giải trí và theo dõi thành tích. Tài khoản đăn
 | CN10 | Lịch sử | Hiển thị 200 ván gần nhất của người đang đăng nhập |
 | CN11 | Xếp hạng | Từng cấp độ, 100 người tốt nhất, mỗi người một thời gian thắng thấp nhất |
 | CN12 | Khách / lỗi CSDL | Chơi được khi CSDL lỗi; không lưu khách; có thể thử lưu lại ván của tài khoản |
+| CN13 | Quản trị tổng quan | Xem số tài khoản và số ván thắng/thua. Lọc thống kê ván theo ngày và cấp độ. |
+| CN14 | Quản lý tài khoản | Tìm người chơi, xem lịch sử, khóa hoặc mở khóa tài khoản người chơi |
+| CN15 | Kiểm duyệt thành tích | Ẩn ván thắng có lý do, khôi phục ván và cập nhật thứ hạng |
 
 ### 2.3. Yêu cầu phi chức năng
 
 Kiến trúc tách giao diện, luật chơi và truy cập dữ liệu. Không đưa mật khẩu JDBC vào mã nguồn hoặc JAR. Mật khẩu game dùng PBKDF2-HMAC-SHA256, 600.000 vòng, muối 16 byte ngẫu nhiên, khóa dẫn xuất 256 bit; so sánh bằng `MessageDigest.isEqual`. Truy vấn dùng `PreparedStatement`, tự đóng tài nguyên bằng try-with-resources. Đọc/ghi CSDL và băm mật khẩu chạy trong `SwingWorker`; cập nhật Swing trong EDT. Kết nối có connect timeout 4 giây, socket timeout 8 giây, query timeout 8 giây. Các timeout của từng giai đoạn không có nghĩa toàn bộ tác vụ luôn kết thúc trong đúng 8 giây.
 
-Ứng dụng không ghi mật khẩu vào log. Tài khoản CSDL có quyền SELECT/INSERT tối thiểu. Màn hình công khai chỉ hiển thị tên đăng nhập và thành tích, không hiển thị mã băm. Không có kênh mạng giữa người chơi; thành tích từ máy khách không phải dữ liệu đáng tin để tổ chức giải thi đấu công khai.
+Tài khoản JDBC của game có quyền đọc và thêm theo cột. Tài khoản JDBC của admin có quyền đọc các cột phục vụ quản trị và chỉ sửa trạng thái khóa hoặc kiểm duyệt. Hai tệp mật khẩu JDBC nằm ngoài Git. Màn hình công khai hiển thị tên và thành tích. Kết quả vẫn được gửi từ ứng dụng trên máy người chơi.
 
 ## 3. Phân tích Use Case
 
@@ -68,7 +71,7 @@ Sơ đồ chỉnh sửa: [use-case.puml](diagrams/use-case.puml). Có thể dùn
 
 ### UC02 — Đăng nhập
 
-**Tác nhân:** người có tài khoản. **Luồng chính:** nhập thông tin → SELECT bằng tên → kiểm tra PBKDF2 → tạo phiên `User` chỉ chứa id/tên → menu.  
+Người có tài khoản nhập thông tin. `UserDAO` tìm theo tên, kiểm tra PBKDF2 và trạng thái khóa, rồi tạo `User` chứa ID, tên và vai trò. `AuthFrame` mở menu cho người chơi hoặc kiểm tra kết nối quản trị trước khi mở `AdminFrame`.
 **Ngoại lệ:** sai tên hoặc mật khẩu được báo chung, không trả mã băm ra giao diện. Khi mất CSDL có thể chọn chơi khách. Tên không phân biệt chữ hoa/thường theo collation `ascii_general_ci`.
 
 ### UC03 — Chơi một ván
@@ -92,6 +95,10 @@ Sơ đồ chỉnh sửa: [use-case.puml](diagrams/use-case.puml). Có thể dùn
 
 **Tác nhân:** tài khoản hoặc khách có kết nối CSDL. **Luồng chính:** mở bảng → chọn cấp độ → lấy thời gian thắng nhỏ nhất từng người → sắp tăng dần → hiện tối đa 100 người. Hòa thời gian xét thời điểm đạt thành tích sớm nhất, sau đó tên. Ván thua và ván khách không được xếp hạng.
 
+### UC07 — Quản trị game
+
+Admin xem số tài khoản và thống kê ván theo ngày hoặc cấp độ. Trong tab Người chơi, admin tìm theo tên, lọc trạng thái, mở lịch sử và khóa hoặc mở khóa tài khoản người chơi. Khóa có hiệu lực ở lần đăng nhập sau. Trong tab Kết quả ván chơi, admin chọn một ván thắng rồi nhập lý do để ẩn hoặc xác nhận khôi phục. Ván đã ẩn vẫn có trong lịch sử tài khoản.
+
 ## 4. Thiết kế hệ thống và lớp
 
 Sơ đồ: [classes.puml](diagrams/classes.puml), [sequence-save.puml](diagrams/sequence-save.puml).
@@ -108,12 +115,14 @@ Giao diện `ui` tiếp nhận sự kiện, gọi `model` để xử lý game. `
 | `GameEngine` | Máy trạng thái, thời gian đơn điệu, điều kiện thắng/thua, chặn sự kiện sau kết thúc |
 | `User`, `GameResult` | Dữ liệu tài khoản/hiển thị kết quả; `User` không chứa mật khẩu |
 | `DatabaseConnection` | Đọc cấu hình UTF-8 ngoài JAR, chọn JDBC và kiểm tra hệ CSDL bằng SELECT VERSION(), tránh nhầm metadata của driver |
-| `UserDAO` | Đăng ký và đăng nhập bằng PreparedStatement |
+| `UserDAO` | Đăng ký người chơi, xác minh mật khẩu, đọc vai trò và trạng thái khóa |
 | `GameResultDAO` | Lưu ván không trùng UUID, lịch sử cá nhân, xếp hạng từng cấp độ |
 | `PasswordHasher` | PBKDF2, sinh muối bằng SecureRandom, kiểm tra chuỗi băm |
 | `AuthFrame`, `MainFrame` | Tài khoản/khách, chọn cấp độ, điều hướng |
 | `GameFrame` | Bàn chơi, chuột, đồng hồ, hiển thị kết quả, lưu/thử lại |
 | `ResultsDialog` | Bảng lịch sử hoặc xếp hạng, tải nền |
+| `AdminFrame` | Tổng quan, tìm người chơi, lọc kết quả, khóa và kiểm duyệt qua các tác vụ nền |
+| `AdminDAO` | Kiểm tra tài khoản quản trị, tổng hợp thống kê, phân trang và cập nhật theo ID |
 | `UiTasks` | SwingWorker và thông báo lỗi tiếng Việt |
 
 ### 4.2. Máy trạng thái
@@ -136,6 +145,8 @@ Sơ đồ ER: [database.puml](diagrams/database.puml). Mã DDL: [schema.sql](../
 | username | VARCHAR(30), ASCII | NOT NULL, UNIQUE, không phân biệt hoa/thường |
 | password_hash | VARCHAR(255), ASCII | NOT NULL, chuỗi `pbkdf2-sha256$iterations$salt$hash` |
 | created_at | DATETIME(3) | Mặc định thời gian máy chủ lúc tạo |
+| role | ENUM | `PLAYER` mặc định hoặc `ADMIN` |
+| is_locked | BOOLEAN | Mặc định mở khóa. Nếu khóa thì từ chối đăng nhập sau khi xác minh mật khẩu. |
 
 Muối và số vòng được lưu kèm hash để kiểm tra mật khẩu. Mật khẩu gốc không thể khôi phục từ chức năng ứng dụng. Không cung cấp chức năng quên mật khẩu trong phạm vi đồ án.
 
@@ -150,12 +161,29 @@ Muối và số vòng được lưu kèm hash để kiểm tra mật khẩu. M�
 | won | BOOLEAN | 0 thua, 1 thắng; CHECK chỉ nhận 0/1 |
 | duration_ms | BIGINT | NOT NULL, CHECK >= 0, thời gian chơi thực tế |
 | played_at | DATETIME(3) | Thời điểm kết thúc ở máy chơi |
+| rank_hidden | BOOLEAN | Mặc định hiển thị. Ván thắng bị ẩn được loại khỏi truy vấn xếp hạng. |
+| rank_hidden_reason | VARCHAR(255) | Lý do admin nhập khi ẩn. Trở về NULL khi khôi phục. |
 
 Quan hệ một tài khoản — nhiều kết quả. FK dùng RESTRICT khi xóa/cập nhật để bảo vệ lịch sử. Không lưu bảng xếp hạng riêng vì tính được từ kết quả, tránh dữ liệu dư thừa. Chỉ mục `(user_id, played_at, id)` phục vụ lịch sử; `(difficulty, won, user_id, duration_ms, played_at)` phục vụ chọn thành tích. UNIQUE `game_id` hỗ trợ lưu lại sau lỗi mạng mà không tạo ván trùng.
 
 ### 5.3. Truy vấn và an toàn dữ liệu
 
 Mọi tham số người dùng đều được bind bằng PreparedStatement. Không nối tên người chơi hay cấp độ vào SQL. Lịch sử giới hạn 200 bản ghi mới nhất; xếp hạng dùng bảng dẫn xuất MIN(duration_ms) từng người trong một cấp độ với điều kiện won=TRUE, nối về kết quả để lấy lần đạt sớm nhất, giới hạn 100. `game_id` do ứng dụng sinh, không nhập từ ô giao diện. INSERT trùng khóa mã ván được xem là lần gửi lại thành công; các lỗi SQL khác được báo để thử lại.
+
+Xếp hạng áp dụng `rank_hidden=FALSE` ở cả truy vấn con lấy thời gian tốt nhất và truy vấn ngoài ghép ván với thời điểm. Ví dụ An có hai ván Dễ thắng trong 9,2 và 14,5 giây. Khi ẩn ván 9,2 giây, bảng lấy 14,5 giây cho An. Khi khôi phục, bảng lấy lại 9,2 giây. Truy vấn lịch sử vẫn lấy cả hai ván.
+
+### 5.4. SQL quản trị
+
+| Phương thức | Cách đọc câu SQL |
+|---|---|
+| `verifyAccess` và `requireAdmin` | Tìm ID phiên hiện tại với vai trò `ADMIN` và trạng thái mở khóa. |
+| `overview` | `COUNT(id)` đếm tài khoản. Hai `COUNT(CASE WHEN …)` đếm thắng và thua sau bộ lọc. Ngày kết thúc được tính đến trước đầu ngày kế tiếp. |
+| `players` | `LOCATE(LOWER(?), LOWER(username))` tìm chuỗi con. Truy vấn con đếm số ván theo ID người. Lọc trạng thái qua tham số, sắp theo tên và ID. |
+| `results` | `JOIN users` lấy tên cho từng ván. Điều kiện có thể lọc theo tên, ID người, cấp độ, kết quả và cờ ẩn. Sắp theo thời điểm và ID giảm dần. |
+| `setPlayerLocked` | `UPDATE … JOIN users actor` xác nhận admin đang có quyền. `WHERE` giới hạn vào ID người chơi, vai trò `PLAYER` và dòng cần thay đổi. |
+| `setRankHidden` | Kiểm tra admin trong cùng câu `UPDATE`. Ghi cờ và lý do vào đúng ID ván thắng. Khôi phục đặt cờ về false và lý do về NULL. |
+
+Hai truy vấn liệt kê dùng `LIMIT` và `OFFSET` để hiển thị 100 dòng mỗi trang. Truy vấn lấy thêm một dòng để biết có trang sau. Cách nâng cấp từng cột và cấp quyền theo cột được giải thích trong [README](../README.md).
 
 Không có cấu hình chứa bí mật trong Git/JAR. Có thể chỉnh file cấu hình rồi thử lại mà không biên dịch lại. Khi dùng CSDL qua mạng ngoài máy local cần cấu hình TLS và chính sách tài khoản của quản trị viên; bản đồ án mặc định chạy local XAMPP.
 
@@ -250,7 +278,7 @@ Rủi ro chính: khác loại MySQL/MariaDB, sai JDK, cổng XAMPP bị chiếm,
 
 Mã nguồn thực hiện các màn hình và luật chơi trong phạm vi đề tài, tách lớp để hai sinh viên có thể giải thích và chỉnh sửa. Kiểm thử tự động tập trung vào an toàn lượt đầu, số lân cận, mở lan, cờ, điều kiện kết thúc và đồng hồ; tài liệu hướng dẫn triển khai và nghiệm thu trên máy Windows với CSDL thật.
 
-Giới hạn: không khôi phục kết quả chưa lưu khi đóng chương trình, không lưu ván bỏ dở, không quản trị tài khoản/đổi mật khẩu, không có chống gian lận thành tích ở máy khách. Hướng phát triển sau nghiệm thu có thể gồm lưu ván đang chơi, cải thiện khả năng tiếp cận bằng bàn phím và bổ sung kiểm thử tích hợp trên CSDL chuyên dụng. Không coi các ý tưởng này là chức năng đã triển khai.
+Phạm vi quản trị tài khoản hiện gồm tra cứu, xem lịch sử và khóa hoặc mở khóa. Đổi mật khẩu và khôi phục ván chưa lưu nằm ngoài phạm vi. Kiểm duyệt giúp xử lý thành tích đã ghi khi cần. Ứng dụng vẫn nhận thời lượng từ máy người chơi.
 
 ## 11. Tài liệu tham khảo
 

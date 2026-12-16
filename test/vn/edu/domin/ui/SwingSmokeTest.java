@@ -137,7 +137,7 @@ class SwingSmokeTest {
                         assertTrue(auth.getTitle().contains("Đăng nhập"));
                         assertTrue(
                                 buttons(auth).stream()
-                                        .anyMatch(b -> b.getText().contains("Chơi khách")));
+                                        .anyMatch(b -> "auth.guest".equals(b.getName())));
                         MainFrame menu = new MainFrame(database, null);
                         assertFalse(
                                 buttons(menu).stream()

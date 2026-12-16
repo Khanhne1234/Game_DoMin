@@ -109,12 +109,18 @@ Mỗi DAO mở connection riêng cho một thao tác và đóng tài nguyên sau
 
 Truy vấn lịch sử lọc theo `user_id`, sắp xếp ván mới trước và giới hạn 200 dòng. Truy vấn xếp hạng:
 
-1. Chỉ lấy ván thắng của cấp độ đang chọn.
+1. Chỉ lấy ván thắng đang hiển thị của cấp độ đang chọn.
 2. Tính `MIN(duration_ms)` theo từng người.
-3. Ghép lại để lấy bản ghi đạt thời gian tốt nhất.
+3. Ghép lại để lấy bản ghi đạt thời gian tốt nhất. Kiểm tra lại cấp độ, thắng và cờ ẩn trên dòng ghép.
 4. Sắp xếp theo thời gian, thời điểm đạt thành tích và username.
 
 Schema dùng khóa chính cho mỗi bảng, unique cho username và game UUID, khóa ngoại `game_results.user_id -> users.id`, cùng các index phục vụ lịch sử và xếp hạng.
+
+### Vì sao ẩn một ván làm thứ hạng đổi?
+
+Admin đặt `rank_hidden` thành true kèm lý do. Nếu người chơi có hai ván thắng 9,2 và 14,5 giây, ẩn ván 9,2 giây khiến phép `MIN(duration_ms)` lấy 14,5 giây. Lọc lần hai sau `JOIN` ngăn ván đã ẩn có cùng thời lượng được ghép vào để tính giờ đạt kỷ lục. Khi khôi phục, `AdminDAO` đặt cờ về false và xóa lý do. Câu lịch sử lọc theo ID người chơi nên vẫn thấy cả hai ván.
+
+Đọc phần SQL quản trị trong [báo cáo thiết kế](BAO_CAO.md#54-sql-quản-trị) và mục cấu trúc thư mục trong [README](../README.md#cấu-trúc-dự-án) để liên hệ giữa `AdminFrame`, `AdminDAO` và CSDL.
 
 ## 7. Nhận xét review mã nguồn
 

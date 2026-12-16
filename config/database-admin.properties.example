@@ -1,0 +1,4 @@
+# Chỉ tạo file database-admin.properties trên máy được dùng để quản trị.
+db.url=jdbc:mariadb://127.0.0.1:3306/do_min
+db.user=domin_admin_app
+db.password=THAY_BANG_MAT_KHAU_RIENG

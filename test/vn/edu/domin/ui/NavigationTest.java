@@ -35,7 +35,13 @@ class NavigationTest {
                                 new DatabaseConnection(temporary.resolve("missing.properties"));
                         AuthFrame auth = new AuthFrame(database);
                         auth.setVisible(true);
-                        button(auth, "Chơi khách — không lưu lịch sử").doClick(0);
+                        descendants(auth).stream()
+                                .filter(JButton.class::isInstance)
+                                .map(JButton.class::cast)
+                                .filter(button -> "auth.guest".equals(button.getName()))
+                                .findFirst()
+                                .orElseThrow()
+                                .doClick(0);
                         assertFalse(auth.isDisplayable(), "Form đăng nhập cũ phải được đóng.");
                         MainFrame menu = visible(MainFrame.class);
                         assertSingleScreen(menu);

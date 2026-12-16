@@ -55,6 +55,10 @@ final class UiTasks {
                 return "Sai tài khoản hoặc mật khẩu cơ sở dữ liệu. Kiểm tra cấu hình JDBC.";
             if (sql.getErrorCode() == 1049 || sql.getErrorCode() == 1146)
                 return "Chưa có cơ sở dữ liệu hoặc bảng. Hãy chạy sql/schema.sql trong phpMyAdmin.";
+            if (sql.getErrorCode() == 1054)
+                return "Cấu trúc cơ sở dữ liệu chưa đúng. Hãy kiểm tra sql/upgrade-admin.sql.";
+            if (sql.getErrorCode() == 1142 || sql.getErrorCode() == 1143)
+                return "Tài khoản JDBC thiếu quyền. Hãy kiểm tra cấu hình và các lệnh cấp quyền SQL.";
             if (sql.getMessage() != null
                     && (sql.getMessage().startsWith("Chưa đọc")
                             || sql.getMessage().startsWith("db.url")

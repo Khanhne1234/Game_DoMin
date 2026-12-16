@@ -1,5 +1,6 @@
 package vn.edu.domin.ui;
 
+import vn.edu.domin.data.AdminDAO;
 import vn.edu.domin.data.DatabaseConnection;
 import vn.edu.domin.data.UserDAO;
 import vn.edu.domin.model.User;
@@ -13,6 +14,8 @@ import java.util.List;
 import javax.swing.*;
 
 public final class AuthFrame extends JFrame {
+    private record Login(User user, AdminDAO admin) {}
+
     private final DatabaseConnection database;
     private final List<JButton> actions = new ArrayList<>();
     private final List<JButton> submissions = new ArrayList<>();
@@ -39,7 +42,8 @@ public final class AuthFrame extends JFrame {
         card.add(tabs);
         JPanel footer = UiTheme.transparent(new BorderLayout(0, 8));
         JButton guest = action(UiTheme.secondary("Khách"));
-        guest.addActionListener(e -> enter(null));
+        guest.setName("auth.guest");
+        guest.addActionListener(e -> enter(new Login(null, null)));
         JButton check = action(UiTheme.quiet("Kiểm tra kết nối CSDL"));
         check.setFont(UiTheme.font(12, Font.PLAIN));
         check.setMargin(new Insets(2, 4, 2, 4));
@@ -165,7 +169,7 @@ public final class AuthFrame extends JFrame {
                             () -> {
                                 try {
                                     UserDAO dao = new UserDAO(database);
-                                    return register
+                                    User user = register
                                             ? dao.register(username, secret)
                                             : dao.login(username, secret)
                                                     .orElseThrow(
@@ -173,6 +177,12 @@ public final class AuthFrame extends JFrame {
                                                                     new IllegalArgumentException(
                                                                             "Sai tên đăng nhập hoặc"
                                                                                 + " mật khẩu."));
+                                    AdminDAO admin = null;
+                                    if (user.isAdmin()) {
+                                        admin = new AdminDAO(DatabaseConnection.forAdmin(), user);
+                                        admin.verifyAccess();
+                                    }
+                                    return new Login(user, admin);
                                 } finally {
                                     Arrays.fill(secret, '\0');
                                 }
@@ -214,10 +224,12 @@ public final class AuthFrame extends JFrame {
                 value ? "Đang xử lý, vui lòng chờ…" : "Đăng nhập để lưu lịch sử và thành tích.");
     }
 
-    private void enter(User user) {
-        MainFrame menu = new MainFrame(database, user);
-        menu.setLocationRelativeTo(this);
+    private void enter(Login login) {
+        JFrame window = login.admin() == null
+                ? new MainFrame(database, login.user())
+                : new AdminFrame(database, login.admin(), login.user());
+        window.setLocationRelativeTo(this);
         dispose();
-        menu.setVisible(true);
+        window.setVisible(true);
     }
 }

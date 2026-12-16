@@ -12,5 +12,5 @@ if errorlevel 1 exit /b 1
 ))
 javac --release 17 -encoding UTF-8 -cp "bin;lib\*;lib\test\*" -d "bin-test" @bin-test\sources.txt
 if errorlevel 1 exit /b 1
-java -cp "bin;bin-test;lib\*;lib\test\*" vn.edu.domin.TestRunner
+java --enable-native-access=ALL-UNNAMED -cp "bin;bin-test;lib\*;lib\test\*" vn.edu.domin.TestRunner
 exit /b %errorlevel%

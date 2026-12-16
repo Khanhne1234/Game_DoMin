@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(30) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
     password_hash VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `role` ENUM('PLAYER','ADMIN') NOT NULL DEFAULT 'PLAYER',
+    is_locked BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (id),
     CONSTRAINT uq_users_username UNIQUE (username)
 ) ENGINE=InnoDB;
@@ -28,6 +30,8 @@ CREATE TABLE IF NOT EXISTS game_results (
     won BOOLEAN NOT NULL,
     duration_ms BIGINT NOT NULL,
     played_at DATETIME(3) NOT NULL,
+    rank_hidden BOOLEAN NOT NULL DEFAULT FALSE,
+    rank_hidden_reason VARCHAR(255) DEFAULT NULL,
     PRIMARY KEY (id),
     CONSTRAINT uq_game_results_game_id UNIQUE (game_id),
     CONSTRAINT fk_game_results_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE RESTRICT,
